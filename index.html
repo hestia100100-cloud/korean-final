@@ -112,6 +112,7 @@ nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);f
 .nl{padding-inline-start:1.2em;margin:6px 0}.nl li{margin:4px 0}
 .tip{background:var(--soft);padding:10px 12px;border-left:2px solid var(--ink)}
 .kk{cursor:pointer;border-bottom:1px dotted var(--mut);font-weight:400}.kk:hover,.kk.on{background:var(--yel)}
+.chip small{opacity:.6;margin-left:2px}
 #voiceNote select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:4px 6px;max-width:60vw}
 </style>
 <main class="wrap">
@@ -1324,27 +1325,27 @@ const norm=s=>s.replace(/[?.!,？。！，]/g,'').replace(/\s+/g,' ').trim();
 
 /* state */
 const TABS=[['notes','講義'],['card','單字卡'],['choice','選擇題'],['spell','拼寫'],['listen','聽辨'],['gram','文法'],['pron','發音規則'],['table','總表'],['wrong','錯題本']];
-let S={tab:'card',range:'全部',only:false,scope:'末',per:'20'};
+const OW={};let S={tab:'card',range:'全部',scope:'末',per:'20'};
 try{Object.assign(S,JSON.parse(localStorage.getItem(K+'-ui')||'{}'))}catch(e){}
-const saveUI=()=>{try{localStorage.setItem(K+'-ui',JSON.stringify({tab:S.tab,range:S.range,only:S.only,scope:S.scope,per:S.per}))}catch(e){}};
+const saveUI=()=>{try{localStorage.setItem(K+'-ui',JSON.stringify({tab:S.tab,range:S.range,scope:S.scope,per:S.per}))}catch(e){}};
 const M={};
 
-function pool(){let p=ITEMS.filter(i=>S.scope==='全'||i.s===S.scope);if(S.range!=='全部')p=p.filter(i=>i.g===S.range);else{const b=new Map();for(const i of p){const o=b.get(i.id);if(!o||rk(i)>rk(o))b.set(i.id,i)}p=[...b.values()]}if(S.only)p=p.filter(isW);return p}
+function pool(){let p=ITEMS.filter(i=>S.scope==='全'||i.s===S.scope);if(S.range!=='全部')p=p.filter(i=>i.g===S.range);else{const b=new Map();for(const i of p){const o=b.get(i.id);if(!o||rk(i)>rk(o))b.set(i.id,i)}p=[...b.values()]}if(OW[S.tab])p=p.filter(isW);return p}
 const isW=i=>store[i.id]&&lvl(i.id)!==3;
 const lim=n=>S.per==='全部'?n:Math.min(n,+S.per);
-function deckFor(k,items){if(!M[k]||M[k].key!==S.scope+S.range+S.only+S.per){M[k]={key:S.scope+S.range+S.only+S.per,deck:pick(items,lim(items.length),it=>(it.s==='中'?.6:1+rk(it)/8*3)*[1.2,1.8,1,.5][lvl(it.id)]),i:0,score:0,n:0}}return M[k]}
+function deckFor(k,items){if(!M[k]||M[k].key!==S.scope+S.range+OW[S.tab]+S.per){M[k]={key:S.scope+S.range+OW[S.tab]+S.per,total:items.length,deck:pick(items,lim(items.length),it=>(it.s==='中'?.6:1+rk(it)/8*3)*[1.2,1.8,1,.5][lvl(it.id)]),i:0,score:0,n:0}}return M[k]}
 function pick(a,n,w){return shuf(a.map(x=>[Math.random()**(1/w(x)),x]).sort((p,q)=>q[0]-p[0]).slice(0,n).map(x=>x[1]))}
 
 function bar(){const pr=!['table','wrong','notes'].includes(S.tab);$('#per').style.display=pr?'':'none';$('#per').innerHTML='<span class="note" style="align-self:center;margin:0 4px 0 0">每輪題數（優先抽較新的內容和不熟的字）</span>'+['10','20','30','50','全部'].map(n=>`<button class="chip" aria-pressed="${S.per===n}" data-per="${n}">${n}</button>`).join('');if(!groupsOf().includes(S.range))S.range='全部';
 $('#tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${t}</button>`).join('');
 const uses=['card','choice','spell'].includes(S.tab);
 $('#ranges').style.display=$('#scope').style.display=uses?'':'none';
-$('#scope').innerHTML=SCOPES.map(([k,t])=>`<button class="chip sc" aria-pressed="${S.scope===k}" data-scope="${k}">${t}</button>`).join('');
-$('#ranges').innerHTML=groupsOf().map(g=>`<button class="chip" aria-pressed="${S.range===g}" data-range="${esc(g)}">${esc(g)}</button>`).join('')+`<button class="chip" aria-pressed="${S.only}" data-only="1">只練錯題</button>`;
+$('#scope').innerHTML=SCOPES.map(([k,t])=>`<button class="chip sc" aria-pressed="${S.scope===k}" data-scope="${k}">${t} <small>${new Set(ITEMS.filter(i=>k==='全'||i.s===k).map(i=>i.id)).size}</small></button>`).join('');
+const cntG=g=>{const ids=new Set(ITEMS.filter(i=>(S.scope==='全'||i.s===S.scope)&&(g==='全部'||i.g===g)).map(i=>i.id));return ids.size};$('#ranges').innerHTML=groupsOf().map(g=>`<button class="chip" aria-pressed="${S.range===g}" data-range="${esc(g)}">${esc(g)} <small>${cntG(g)}</small></button>`).join('')+`<button class="chip" aria-pressed="${!!OW[S.tab]}" data-only="1">只練錯題</button>`;
 }
 
-const head=(m,len)=>`<div class="count"><span>${Math.min(m.i+1,len)} / ${len}</span><span>${m.n?`答對 ${m.score} / ${m.n}`:''}</span></div><div class="prog"><i style="width:${Math.round(Math.min(m.i,len)/len*100)}%"></i></div>`;
-const empty=()=>`<p class="mid">${S.only?'這個範圍還沒有錯題。':'沒有題目。'}</p>`;
+const head=(m,len)=>`<div class="count"><span>${Math.min(m.i+1,len)} / ${len}${m.total?`　（這部分共 ${m.total} 題）`:''}</span><span>${m.n?`答對 ${m.score} / ${m.n}`:''}</span></div><div class="prog"><i style="width:${Math.round(Math.min(m.i,len)/len*100)}%"></i></div>`;
+const empty=()=>`<p class="mid">${OW[S.tab]?'這個範圍還沒有錯題。':'沒有題目。'}</p>`;
 
 /* card */
 let front='zh',flip=false;
@@ -1381,7 +1382,7 @@ const zh=w=>(ITEMS.find(i=>i.ko===w)||{}).zh||'';
 return`<div class="count"><span>${Math.min(m.n+(m.ans?0:1),L)} / ${L}　平音／送氣音／硬音</span><span>${m.n?`答對 ${m.score} / ${m.n}`:''}</span></div><div class="row"><button class="btn pri" data-say="${esc(m.t)}">再聽一次</button></div><div class="opts">${m.set.map(w=>{let c='';if(m.ans){if(w===m.t)c='ok';else if(w===m.ans)c='no'}return`<button class="opt ko ${c}" data-lis="${esc(w)}" ${m.ans?'disabled':''}>${esc(w)}${m.ans?`<span style="font-size:15px;color:var(--mut)">　${esc(zh(w))}</span>`:''}</button>`}).join('')}</div>`+(m.ans?`<div class="row">${m.set.map(w=>`<button class="say ko" data-say="${esc(w)}">聽 ${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn pri" data-act="lnext">下一題</button></div>`:'')}
 
 /* mc for gram/pron */
-function rMC(k,Q0,title){$('#opts').innerHTML=`<button class="chip" aria-pressed="${S.only}" data-only="1">只練錯題</button>`;const Q=S.only?Q0.filter(isW):Q0;if(!Q.length)return empty();const m=(M[k]&&M[k].per===S.per&&M[k].only===S.only)?M[k]:(M[k]={only:S.only,deck:pick(Q,lim(Q.length),q=>(1+2*Q.indexOf(q)/Q.length)*[1.2,1.8,1,.5][lvl(q.id)]),i:0,score:0,n:0,per:S.per});if(m.i>=m.deck.length)return done(m,k);const it=m.deck[m.i];if(m.cur!==it){m.cur=it;m.o=shuf([it.a,...it.w]);m.ans=null}
+function rMC(k,Q0,title){$('#opts').innerHTML=`<button class="chip" aria-pressed="${!!OW[S.tab]}" data-only="1">只練錯題</button>`;const Q=OW[S.tab]?Q0.filter(isW):Q0;if(!Q.length)return empty();const m=(M[k]&&M[k].per===S.per&&M[k].only===OW[S.tab])?M[k]:(M[k]={only:OW[S.tab],total:Q.length,deck:pick(Q,lim(Q.length),q=>(1+2*Q.indexOf(q)/Q.length)*[1.2,1.8,1,.5][lvl(q.id)]),i:0,score:0,n:0,per:S.per});if(m.i>=m.deck.length)return done(m,k);const it=m.deck[m.i];if(m.cur!==it){m.cur=it;m.o=shuf([it.a,...it.w]);m.ans=null}
 const ko=k==='pron';
 return head(m,m.deck.length)+`<p class="note">${title}</p><p class="q ko" style="${ko?'font-size:32px;font-weight:700;text-align:center':''}">${esc(it.q)}</p>${ko?`<div class="row" style="margin:4px 0"><button class="say" data-say="${esc(it.q)}">聽發音</button></div>`:''}<div class="opts">${m.o.map((o,i)=>{let c='';if(m.ans!=null){if(o===it.a)c='ok';else if(i===m.ans)c='no'}return`<button class="opt ko ${c}" data-mc="${i}" ${m.ans!=null?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`+(m.ans!=null?`<div class="fb ${m.o[m.ans]===it.a?'ok':'no'}"><b>${esc(it.a)}</b>　${esc(it.ex)}</div><div class="row"><button class="btn pri" data-act="mnext">下一題</button></div>`:'')}
 
@@ -1492,8 +1493,8 @@ if(d.tab){S.tab=d.tab;clearArm=false;return render()}
 if(d.range){S.range=d.range;return render()}
 if(d.per){S.per=d.per;return render()}
 if(d.scope){S.scope=d.scope;S.range='全部';return render()}
-if(d.only){S.only=!S.only;return render()}
-if(d.drill){S.only=true;S.tab=d.drill;if(d.drill!=='gram'&&d.drill!=='pron'){S.scope='全';S.range='全部'}delete M[d.drill];return render()}
+if(d.only){OW[S.tab]=!OW[S.tab];return render()}
+if(d.drill){OW[d.drill]=true;S.tab=d.drill;if(d.drill!=='gram'&&d.drill!=='pron'){S.scope='全';S.range='全部'}delete M[d.drill];return render()}
 if(d.front){front=d.front;flip=false;return render()}
 if(d.dir){dir=d.dir;if(M.choice)M.choice.ans=null;return render()}
 if(d.smode){smode=d.smode;if(M.spell)M.spell.cur=null;return render()}
