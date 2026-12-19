@@ -1344,7 +1344,7 @@ function drawV(n){const el=$('#voiceNote');if(!kv.length){el.textContent=n?'這�
 el.innerHTML=`<label>語音 <select id="vsel">${kv.map(v=>`<option ${v===voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>　<label>速度 <select id="rsel">${[[.7,'慢'],[.9,'正常'],[1,'快']].map(([r,t])=>`<option value="${r}" ${r==rate?'selected':''}>${t}</option>`).join('')}</select></label>　<button class="say" data-say="안녕하세요. 만나서 반갑습니다.">試聽</button>`}
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){voice=kv.find(v=>v.name===e.target.value)||voice;try{localStorage.setItem(K+'-v',voice.name)}catch(x){}say('안녕하세요')}if(e.target.id==='rsel'){rate=+e.target.value;try{localStorage.setItem(K+'-r',rate)}catch(x){}say('안녕하세요')}});
 try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
-const say=(t,cb)=>{let fin=false;const f=()=>{if(fin)return;fin=true;cb&&cb()};try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[?!]/g,'.'));u.lang='ko-KR';u.rate=rate;if(voice)u.voice=voice;if(cb){u.onend=f;u.onerror=f;setTimeout(f,2500+t.length*450/rate)}speechSynthesis.speak(u)}catch(e){cb&&setTimeout(f,1500)}};
+const say=(t,cb,zh)=>{let fin=false;const f=()=>{if(fin)return;fin=true;cb&&cb()};try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(zh?t:t.replace(/[?!]/g,'.'));if(zh){u.lang='zh-TW';u.rate=1;const vs=speechSynthesis.getVoices();const zv=vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)&&!/HK/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang));if(zv)u.voice=zv}else{u.lang='ko-KR';u.rate=rate;if(voice)u.voice=voice}if(cb){u.onend=f;u.onerror=f;setTimeout(f,2500+t.length*450/rate)}speechSynthesis.speak(u)}catch(e){cb&&setTimeout(f,1500)}};
 
 /* hangul */
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
@@ -1381,14 +1381,15 @@ const empty=()=>`<p class="mid">${OW[S.tab]?'這個範圍還沒有錯題。':'�
 
 /* card */
 let front='zh',flip=false;
-const AP={on:false,i:0,list:[],paused:false,rep:1,gap:1.2,zh:true,t:0};
+const AP={on:false,i:0,list:[],paused:false,rep:1,gap:1.2,zh:true,rz:true,t:0};
+const zhTxt=z=>z.replace(/（[^）]*）/g,'').replace(/[；;]/g,'，').replace(/=/g,'等於');
 function apStop(){AP.on=false;clearTimeout(AP.t);try{speechSynthesis.cancel()}catch(e){}}
 function apPlay(){clearTimeout(AP.t);if(!AP.on||AP.paused)return;const it=AP.list[AP.i];$('#stage').innerHTML=rAP();let n=0;const my=AP.i;
-const go=()=>{n++;say(it.ko,()=>{if(!AP.on||AP.paused||AP.i!==my)return;if(n<AP.rep){AP.t=setTimeout(go,600);return}AP.t=setTimeout(()=>{if(!AP.on||AP.paused||AP.i!==my)return;AP.i++;if(AP.i>=AP.list.length){AP.on=false;$('#stage').innerHTML=`<p class="big">播完了</p><p class="mid">共 ${AP.list.length} 個</p><div class="row"><button class="btn pri" data-ap="start">再播一次</button><button class="btn" data-ap="stop">回到單字卡</button></div>`;return}apPlay()},AP.gap*1000)})};go()}
+const go=()=>{n++;say(it.ko,()=>{if(!AP.on||AP.paused||AP.i!==my)return;if(n<AP.rep){AP.t=setTimeout(go,600);return}const nx=()=>{AP.t=setTimeout(()=>{if(!AP.on||AP.paused||AP.i!==my)return;AP.i++;if(AP.i>=AP.list.length){AP.on=false;$('#stage').innerHTML=`<p class="big">播完了</p><p class="mid">共 ${AP.list.length} 個</p><div class="row"><button class="btn pri" data-ap="start">再播一次</button><button class="btn" data-ap="stop">回到單字卡</button></div>`;return}apPlay()},AP.gap*1000)};if(AP.rz){AP.t=setTimeout(()=>{if(!AP.on||AP.paused||AP.i!==my)return;say(zhTxt(it.zh),()=>{if(!AP.on||AP.paused||AP.i!==my)return;nx()},true)},400)}else nx()})};go()}
 function rAP(){const it=AP.list[AP.i],L=AP.list.length;return`<div class="count"><span>連續播放　${AP.i+1} / ${L}</span><span>${esc(it.g)}</span></div><div class="prog"><i style="width:${Math.round(AP.i/L*100)}%"></i></div>
 <div class="card" style="cursor:default"><div class="big ko">${esc(it.ko)}</div>${AP.zh?`<div class="mid">${esc(it.zh)}</div>`:''}</div>
 <div class="row"><button class="btn" data-ap="prev">上一個</button>${AP.paused?'<button class="btn pri" data-ap="resume">繼續</button>':'<button class="btn pri" data-ap="pause">暫停</button>'}<button class="btn" data-ap="next">下一個</button><button class="btn warn" data-ap="stop">停止</button></div>
-<div class="row" style="gap:6px"><span class="note" style="align-self:center">每個字唸</span>${[1,2,3].map(r=>`<button class="chip" aria-pressed="${AP.rep===r}" data-aprep="${r}">${r} 次</button>`).join('')}<span class="note" style="align-self:center;margin-left:10px">間隔</span>${[[.8,'短'],[1.2,'中'],[2.5,'長']].map(([g,t])=>`<button class="chip" aria-pressed="${AP.gap===g}" data-apgap="${g}">${t}</button>`).join('')}<button class="chip" aria-pressed="${AP.zh}" data-apzh="1">顯示中文</button></div>`}
+<div class="row" style="gap:6px"><span class="note" style="align-self:center">每個字唸</span>${[1,2,3].map(r=>`<button class="chip" aria-pressed="${AP.rep===r}" data-aprep="${r}">${r} 次</button>`).join('')}<span class="note" style="align-self:center;margin-left:10px">間隔</span>${[[.8,'短'],[1.2,'中'],[2.5,'長']].map(([g,t])=>`<button class="chip" aria-pressed="${AP.gap===g}" data-apgap="${g}">${t}</button>`).join('')}<button class="chip" aria-pressed="${AP.rz}" data-aprz="1">唸中文</button><button class="chip" aria-pressed="${AP.zh}" data-apzh="1">顯示中文</button></div>`}
 function rCard(){if(AP.on)return rAP();const p=pool();if(!p.length)return empty();const m=deckFor('card',p);if(m.i>=m.deck.length)return done(m,'card');const it=m.deck[m.i];
 $('#opts').innerHTML=`<button class="chip" aria-pressed="${front==='zh'}" data-front="zh">先看中文</button><button class="chip" aria-pressed="${front==='ko'}" data-front="ko">先看韓文</button>`;
 const showKo=front==='ko'||flip,showZh=front==='zh'||flip;
@@ -1537,6 +1538,7 @@ if(a==='resume'){AP.paused=false;return apPlay()}
 if(a==='next'||a==='prev'){AP.i=Math.max(0,Math.min(AP.list.length-1,AP.i+(a==='next'?1:-1)));if(AP.paused){$('#stage').innerHTML=rAP();say(AP.list[AP.i].ko);return}return apPlay()}}
 if(d.aprep){AP.rep=+d.aprep;$('#stage').innerHTML=rAP();return}
 if(d.apgap){AP.gap=+d.apgap;$('#stage').innerHTML=rAP();return}
+if(d.aprz){AP.rz=!AP.rz;$('#stage').innerHTML=rAP();return}
 if(d.apzh){AP.zh=!AP.zh;$('#stage').innerHTML=rAP();return}
 if(d.range){apStop();S.range=d.range;return render()}
 if(d.per){S.per=d.per;return render()}
