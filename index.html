@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>韓文期末複習</title>
+<meta name="claude:search" content="韓文初級期末考的互動複習頁，可以點了聽發音。期末新範圍與期中範圍（含同學姓氏）可分開切換。內容有單字卡、選擇題、用螢幕上的韓文字母鍵盤拼字和聽寫、平音／送氣音／硬音的聽力辨別、助詞和語尾文法題、發音規則題，還有自動記錄的錯題本，以及可依類型、範圍、熟練度篩選的總表，顯示每個字的作答次數與錯誤率。米白紙張底色、明朝體與細線條的文青筆記本風格，介面像單字卡 app。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f0e8,#1c1b19);--ink:light-dark(#2e2b27,#e6e1d6);--mut:light-dark(#8b857a,#9a9488);--card:light-dark(#faf8f3,#242320);--line:light-dark(#cfc8ba,#45423c);--blue:light-dark(#4f5d6b,#a9b6c4);--band:transparent;--yel:light-dark(#ebe6da,#2c2a26);--soft:light-dark(#ebe7dd,#2b2926);--red:light-dark(#9b4a42,#d79a90);--ok:light-dark(#5f6b4e,#aab896);--okbg:light-dark(#e8eadf,#2a2e24);--nobg:light-dark(#f1e4df,#362824)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;letter-spacing:.02em}
+.ko{font-family:"Nanum Myeongjo","Noto Serif TC",serif;font-weight:700;letter-spacing:0}
+.big,.q,.mid,h1{font-family:"Noto Serif TC","Nanum Myeongjo",serif}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;transition:background .2s,color .2s}
+button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:44px 0 0}
+header .top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mut);letter-spacing:.18em;border-bottom:1px solid var(--ink);padding-bottom:8px}
+header h1{margin:30px 0 6px;font-weight:600;font-size:38px;line-height:1.1;letter-spacing:.12em}
+header .kr{font:400 17px "Nanum Myeongjo",serif;color:var(--mut);letter-spacing:.3em;margin:0}
+header p{margin:18px 0 26px;font-size:14px;color:var(--mut)}
+nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav button{flex:none;border:0;background:none;padding:12px 0;font-size:15px;color:var(--mut);min-height:46px;border-bottom:1px solid transparent;margin-bottom:-1px;letter-spacing:.1em}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:400}
+.stk{display:none}
+</style>
+<header><div class="wrap">
+<div class="top"><span>NOTES · KOREAN Ⅰ</span><span>2026 冬</span></div>
+<h1>韓文期末複習</h1>
+<p class="kr">기말고사 복습</p>
+<p>期末新範圍（11/3 – 12/15）與期中範圍分開練。<br>點韓文，就會唸給你聽。</p>
+<nav id="tabs" role="tablist"></nav>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+#ranges{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
+#ranges .chip{flex:none}
+.chip{border:1px solid var(--line);background:transparent;border-radius:2px;padding:5px 12px;font-size:13px;min-height:36px;color:var(--mut);letter-spacing:.08em}
+.sc{font-size:14px;padding:6px 16px}.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--card)}
+.note{color:var(--mut);font-size:12px;margin:4px 0 0;letter-spacing:.08em}
+.panel{background:var(--card);border:1px solid var(--line);padding:26px 22px;margin:16px 0 40px}
+.big{font-size:38px;font-weight:600;line-height:1.3;text-align:center;margin:14px 0;overflow-wrap:anywhere}
+.mid{font-size:19px;text-align:center;margin:6px 0;color:var(--mut)}
+.count{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;letter-spacing:.15em}
+.prog{height:1px;background:var(--line);margin:10px 0 18px}
+.prog i{display:block;height:1px;background:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.btn{border:1px solid var(--ink);border-radius:2px;padding:9px 22px;min-height:46px;background:transparent;letter-spacing:.15em;font-size:14px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.warn{border-color:var(--red);color:var(--red)}
+.card{min-height:250px;display:flex;flex-direction:column;justify-content:center;background:var(--bg);padding:20px;border:1px solid var(--line);width:100%;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 12px}
+.card .big{background:var(--bg);display:inline-block;align-self:center;padding:0 10px}
+.opts{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.opt{border:0;border-bottom:1px solid var(--line);background:none;padding:15px 6px;text-align:start;font-size:19px;min-height:56px}
+.opt:hover:not(:disabled){background:var(--soft)}
+.opt.ok{background:var(--okbg);color:var(--ok)}
+.opt.ok::after{content:"　○"}
+.opt.no{background:var(--nobg);color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;padding:12px 2px;font-size:14px;border-top:1px solid var(--ok);border-bottom:1px solid var(--ok);color:var(--ink)}
+.fb.no{border-color:var(--red)}
+.say{border:0;background:none;color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;padding:6px;font-size:14px;letter-spacing:.1em}
+.q{font-size:21px;line-height:1.6;margin:8px 0 0}
+.out{min-height:68px;border:0;border-bottom:1px solid var(--ink);padding:12px;font-size:30px;text-align:center;margin-top:16px}
+.out .cur{display:inline-block;width:1px;height:1em;background:var(--ink);vertical-align:-4px;margin-left:2px;animation:bl 1.1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.kb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;margin-top:22px;background:var(--line);border:1px solid var(--line)}
+.kb button{border:0;background:var(--card);min-height:48px;font:400 21px "Nanum Myeongjo",serif;padding:0}
+.kb button:active{background:var(--soft)}
+.kb .v{background:var(--bg)}
+.kb .w2{grid-column:span 2;font:300 14px "Noto Sans TC",sans-serif;letter-spacing:.1em}.kb .w5{grid-column:span 5;font:400 15px "Noto Sans TC",sans-serif;letter-spacing:.3em}
+.kb .go{background:var(--ink);color:var(--bg)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}
+.list .n{margin-left:auto;flex:none;color:var(--red);font-size:13px;letter-spacing:.1em}
+.list b{font-size:19px}
+
+.tctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tf{display:flex;flex-direction:column;font-size:12px;color:var(--mut);letter-spacing:.1em;gap:4px}
+.tf select,#tq{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:8px;width:100%}
+#tq{margin:12px 0 4px}
+.sum{margin:16px 0 8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sbar{display:flex;height:10px;background:var(--soft)}.sbar i{display:block;height:100%}
+.slg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px;font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:0}
+.l0{background:var(--line)}.l1{background:var(--red)}.l2{background:var(--blue)}.l3{background:var(--ok)}
+.tl li{align-items:flex-start}.tx{flex:1}.tg{opacity:.8}
+.ts{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:end}
+.lv{font-size:12px;padding:1px 8px;color:#fff;letter-spacing:.1em}.lv.l0{color:var(--mut);background:none;border:1px solid var(--line)}
+.nm{font-size:13px;color:var(--mut);white-space:nowrap}
+.ts .say{padding:2px 0;font-size:13px}
+.bk{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}.bk summary{cursor:pointer;font-size:14px;letter-spacing:.1em;min-height:36px}
+#bktxt{width:100%;margin-top:12px;font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:8px}
+#voiceNote select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:4px 6px;max-width:60vw}
+</style>
+<main class="wrap">
+<div class="bar" id="per"></div>
+<div class="bar" id="scope" style="margin-top:0"></div>
+<div class="bar" id="ranges" style="margin-top:0"></div>
+<div class="bar" id="opts" style="margin-top:0"></div>
+<div class="panel" id="stage"></div>
+<p class="note" id="voiceNote" style="margin:-24px 0 32px;line-height:2.4"></p>
+</main>
+
+<script>
+{
+const VOC=`11/3
+훠궈|火鍋
+함께 해요|一起做吧
+게|螃蟹
+귀|耳朵
+배|船；肚子；梨
+과|課；科
+과학|科學
+왜|為什麼
+어디|哪裡
+누구|誰
+언제|什麼時候
+무엇|什麼
+여자|女子
+남녀|男女
+그리|那樣地
+시제|時態（時制）
+컵|杯子（cup）
+부엌|廚房
+주방|廚房（漢字詞）
+의자|椅子
+의사|醫生
+의미|意思（意味）
+이의|異議
+의의|意義
+예의|禮儀
+무례하다|無禮
+조사|助詞
+바지|褲子
+치마|裙子
+무늬|花紋
+희다|白的
+희망|希望
+기자|記者
+나의|我的（唸 [나에]）
+11/10
+까치|喜鵲
+까마귀|烏鴉
+꼬리|尾巴
+코끼리|大象
+끄다|關掉（電器）
+도끼|斧頭
+토끼|兔子
+띠|帶子；生肖
+허리띠|腰帶
+머리띠|髮箍
+따다|摘
+뜨다|浮
+뼈|骨頭
+오빠|哥哥（女生叫）
+예뻐요|漂亮
+기뻐요|高興
+가짜|假的
+찌다|蒸
+차다|冰的；踢
+자다|睡覺
+짜다|鹹
+싸다|便宜
+비싸다|貴
+아가씨|小姐
+아저씨|大叔
+씨|種子；氏
+쓰다|寫
+꽃|花
+옷|衣服
+빗|梳子
+빗다|梳（頭）
+밥|飯
+밥솥|飯鍋
+집|房子；家
+낚시|釣魚
+책|書（冊）
+잎|葉子
+지다|輸；背
+치다|打
+뽀뽀해요|親親
+포도|葡萄
+사과|蘋果
+돋보기|放大鏡
+한국 음식|韓國食物
+라면|拉麵；泡麵
+김밥|飯捲
+볶음밥|炒飯
+비빔밥|拌飯
+떡볶이|辣炒年糕
+한우|韓牛
+찌개|燉鍋
+붕어빵|鯛魚燒
+11/17
+애|小孩（=아이）
+우애|手足情（友愛）
+개|狗
+새|鳥
+해|太陽
+개미|螞蟻
+채소|蔬菜（菜蔬）
+야채|蔬菜（野菜）
+노래|歌
+모래|沙
+고래|鯨魚
+교재|教材
+배고파요|肚子餓
+개다|（天氣）放晴
+캐다|挖
+깨다|打破
+어깨|肩膀
+두부찌개|豆腐鍋
+네|是
+예|是（較正式）
+여보세요|喂
+가게|店家
+제비|燕子
+세수|洗臉（洗手）
+세모|三角形
+네모|四角形
+메모|筆記 memo
+메뉴|菜單 menu
+카메라|相機 camera
+페이지|頁 page
+모자|帽子
+위|上面；胃
+뒤|後面
+子音名稱
+기역|ㄱ 的名稱
+니은|ㄴ 的名稱
+디귿|ㄷ 的名稱
+리을|ㄹ 的名稱
+미음|ㅁ 的名稱
+비읍|ㅂ 的名稱
+시옷|ㅅ 的名稱
+이응|ㅇ 的名稱
+지읒|ㅈ 的名稱
+치읓|ㅊ 的名稱
+키읔|ㅋ 的名稱
+티읕|ㅌ 的名稱
+피읖|ㅍ 的名稱
+히읗|ㅎ 的名稱
+쌍기역|ㄲ 的名稱
+쌍디귿|ㄸ 的名稱
+쌍비읍|ㅃ 的名稱
+쌍시옷|ㅆ 的名稱
+쌍지읒|ㅉ 的名稱
+終聲
+배워 봐요|學學看
+숲|森林
+학교|學校
+밭|田
+있다|有；在
+낮|白天
+11/24
+외우다|背誦
+외모|外貌
+회사|公司（會社）
+외투|外套
+가위|剪刀
+바위|石頭（大塊）
+보|布
+쥐|老鼠
+어휘|語彙
+키위|奇異果 kiwi
+얘기|故事；聊天（=이야기）
+서예|書法（書藝）
+지혜|智慧
+시계|時鐘（時計）
+태양|太陽（漢字詞）
+지갑|錢包
+가족|家人（家族）
+빛|光
+짐|行李
+안|裡面；不
+밖|外面
+앞|前面
+아래|下面
+방|房間
+남|別人
+남자|男子
+빈|空的
+숨|呼吸；氣息
+빈집|空屋
+한숨|嘆氣
+하나|一（純韓文）
+둘|二（純韓文）
+셋|三（純韓文）
+넷|四（純韓文）
+다섯|五（純韓文）
+여섯|六（純韓文）
+일곱|七（純韓文）
+여덟|八（純韓文）
+아홉|九（純韓文）
+열|十（純韓文）
+12/1
+전화|電話
+오다|來
+도와주다|幫忙
+고맙습니다|謝謝（正式）
+죄송합니다|對不起（正式）
+발|腳
+밟다|踩
+식당|餐廳（食堂）
+손님|客人
+생일|生日
+사무실|辦公室
+들어오다|進來
+돌아가다|回去
+내일|明天
+처음|第一次
+친구|朋友
+나라|國家
+한국|韓國
+미국|美國
+영국|英國
+한국어|韓語
+영어|英語
+한국인|韓國人
+언어|語言
+자기|自己
+소개하다|介紹
+어느|哪個
+국내|國內
+거짓말|謊話
+당신|您
+일|一（漢字數字）
+이|二（漢字數字）
+삼|三（漢字數字）；蔘
+사|四（漢字數字）
+오|五（漢字數字）
+육|六（漢字數字）
+12/8
+눈|眼睛；雪
+김치|泡菜
+엄마|媽媽
+안경|眼鏡
+하늘|天空
+가방|包包
+물고기|魚
+컴퓨터|電腦
+감|柿子
+봄|春天
+여름|夏天
+가을|秋天
+겨울|冬天
+바람|風
+사람|人
+힘|力氣
+몸|身體
+잠|睡眠
+참|真的（+形容詞）
+우산|雨傘
+돈|錢
+언니|姊姊（女生叫）
+누나|姊姊（男生叫）
+형|哥哥（男生叫）
+레몬|檸檬
+오렌지|柳橙
+신문|報紙（新聞）
+민주주의|民主主義
+양|羊
+왕|王
+콩|豆子
+땅콩|花生
+은행|銀行
+종이|紙
+영화|電影
+빵|麵包
+대상|大賞
+명동|明洞
+양말|襪子
+버선|韓式傳統襪
+칼|刀
+털|毛
+서울|首爾
+별|星星
+딸기|草莓
+달|月亮
+탈|面具
+땅|土地
+창문|窗戶
+종|鐘
+선생님|老師
+사랑|愛
+사랑해요|我愛你
+손|手
+팔|手臂
+다리|腿
+봄날|春日
+길|路
+말|馬；話
+얼굴|臉
+딸|女兒
+아들|兒子
+오늘|今天
+날씨|天氣
+불|火
+풀|草
+뿔|角（動物）
+살|肉
+쌀|米
+일번|一號
+일반|一般
+일분|一分鐘
+가수|歌手
+배우|演員
+句子
+책을 보세요.|請看書
+들으세요.|請聽
+따라 하세요.|請跟著做
+다시 하세요.|請再做一次
+같이 하세요.|請一起做
+앉으세요.|請坐
+읽으세요.|請唸
+쓰세요.|請寫
+대답하세요.|請回答
+대답해 보십시오.|請試著回答（最正式）
+알겠습니다.|我知道了
+모르겠습니다.|我不知道
+누구입니까?|是誰？
+그렇습니까?|是嗎？
+저는 한국 사람입니다.|我是韓國人
+저는 한국 사람이 아닙니다.|我不是韓國人
+안녕하십니까?|您好（第一次見面）
+안녕히 가세요.|再見（對要走的人說）
+안녕히 계세요.|再見（自己要走時說）
+안녕! 내일 만나!|嗨！明天見！（半語）
+여보세요.|喂？（接電話）
+고마워요.|謝謝（一般）
+어서 오세요.|歡迎光臨
+여기 앉으세요.|請坐這裡
+생일 축하합니다.|生日快樂
+전화가 옵니다.|電話來了
+친구가 도와줍니다.|朋友幫忙
+버스에서 발을 밟았습니다.|在公車上踩到腳了
+식당에 손님이 왔습니다.|客人來餐廳了
+친구의 생일입니다.|是朋友的生日
+집으로 돌아갑니다.|回家
+친구와 내일 만납니다.|明天和朋友見面
+사무실에 들어옵니다.|進辦公室
+모자 주세요.|請給我帽子
+배, 사과, 포도 주세요.|請給我梨、蘋果、葡萄
+여기 보세요.|請看這裡
+교재 보세요.|請看教材
+사과 싸요?|蘋果便宜嗎？
+커피 비싸요?|咖啡貴嗎？
+훠궈 아주 짜요.|火鍋很鹹
+포도 따요.|摘葡萄
+허리띠 사요.|買腰帶
+우리 아빠 커요.|我爸爸很高大
+위 보세요.|請看上面
+뒤 보세요.|請看後面
+5페이지 보세요.|請看第 5 頁
+100쪽을 보세요.|請看第 100 頁
+머리띠 주세요.|請給我髮箍
+뽀뽀해요.|親親
+배고파요.|肚子餓
+처음 만났습니다.|第一次見面
+저는 제임스입니다.|我是 James
+저는 학생입니다.|我是學生
+저는 의사입니다.|我是醫生
+저는 회사원입니다.|我是上班族
+저는 주부입니다.|我是家庭主婦
+그 사람은 학생입니다.|那個人是學生
+저도 한국 사람입니다.|我也是韓國人
+저도 학생입니다.|我也是學生
+당신은 한국 사람입니까?|您是韓國人嗎？
+김 씨는 의사입니까?|金先生是醫生嗎？
+저는 학생이 아닙니다.|我不是學生
+저는 의사가 아닙니다.|我不是醫生
+아니요, 저는 한국 사람이 아닙니다.|不，我不是韓國人
+네, 저는 일본 사람입니다.|是，我是日本人
+저는 영국 사람이 아닙니다. 미국 사람입니다.|我不是英國人，是美國人
+常用句
+안녕히 계십시오.|再見（自己要走，正式）
+다음 주에 뵙겠습니다.|下週見（敬語）
+주말 잘 보내십시오.|週末愉快（正式）
+주말 잘 지내세요.|週末愉快（一般）
+실례합니다.|打擾了；失禮了
+괜찮습니다.|沒關係
+어서 오십시오.|歡迎光臨（正式）
+미안합니다.|對不起（未安）
+감사합니다.|謝謝（感謝）
+고맙습니다.|謝謝（固有語）
+졸업 축하합니다.|恭喜畢業
+결혼 축하합니다.|恭喜結婚
+題目指示
+잘 듣고 맞는 것을 고르십시오.|仔細聽，選出正確的
+그림에 맞는 대화를 써 넣으세요.|寫出符合圖片的對話
+말해 봅시다.|我們說說看
+읽고 답하기|讀了再回答
+연습문제|練習問題
+잘 듣고 쓰세요.|仔細聽，寫下來
+써 보세요.|試著寫寫看
+第2課
+저|我（謙稱）
+도|也
+아|啊、喔
+학생|學生
+이름|名字
+국적|國籍
+주부|家庭主婦
+회사원|上班族
+일본|日本
+일본 사람|日本人
+영국 사람|英國人
+미국 사람|美國人
+한국 사람|韓國人
+교실 용어|教室用語
+상용구|常用句
+졸업|畢業（卒業）
+결혼|結婚
+다음 주|下週
+보다|看
+듣다|聽（ㄷ 不規則）
+12/15
+입|嘴巴
+잎|葉子
+일곱|七（純韓文）
+아홉|九（純韓文）
+앞|前面
+옆|旁邊
+무릎|膝蓋
+숲|森林
+손목|手腕
+발목|腳踝
+수박|西瓜
+목|脖子
+보석|寶石
+책|書（冊）
+턱|下巴
+떡|年糕
+택시|計程車 taxi
+부엌|廚房
+밖|外面
+곧|馬上
+밑|下面、底下
+옷|衣服
+빗|梳子
+빚|債
+빛|光
+낫|鐮刀
+낮|白天
+낯|臉、面子
+낟|穀粒
+낱|單個
+얼굴|臉
+단어|單字
+낱말|單字（固有語）
+겉|表面
+끝|結束、末端
+겉옷|外套（固有語）
+맛|味道
+씻다|洗
+맛있어요|好吃
+간|肝
+길|路
+김밥|飯捲
+12/15句子
+타이완의 수박이 싸요.|台灣的西瓜很便宜
+한국의 딸기가 싸요.|韓國的草莓很便宜
+이것은 무엇입니까?|這是什麼？
+이것은 책입니다.|這是書
+第3課
+이것|這個
+그것|那個（離聽者近）
+저것|那個（遠處）
+무엇|什麼
+누구|誰
+분|位（尊稱的人）
+제|我的（＝저의）
+가족|家人
+호칭|稱呼（呼稱）
+알기|認識、了解（名詞形）
+할아버지|爺爺
+할머니|奶奶
+아버지|爸爸、父親
+어머니|媽媽、母親
+아들|兒子
+딸|女兒
+여동생|妹妹
+남동생|弟弟
+오빠|哥哥（女生叫）
+대학생|大學生
+사진|照片
+컴퓨터|電腦
+책상|書桌
+공책|筆記本
+창문|窗戶
+친구|朋友
+가방|包包
+옷|衣服
+책|書
+사과|蘋果
+전화|電話
+안경|眼鏡
+목걸이|項鍊
+부인|夫人、太太
+텔레비전|電視
+시계|時鐘
+명칭|名稱
+보다|看
+W4 과일
+과일|水果
+바나나|香蕉
+바나나 우유|香蕉牛奶
+구아바|芭樂
+자두|李子（紫桃）
+유자|柚子
+유자차|柚子茶
+귤|橘子
+오렌지|柳橙
+딸기|草莓
+딸기 우유|草莓牛奶
+W5 나라
+나라|國家
+프랑스|法國
+파리|巴黎
+이탈리아|義大利
+로마|羅馬
+대만|台灣（漢字詞）
+타이완|台灣（Taiwan）
+타이베이|台北
+일본|日本
+도쿄|東京
+호주|澳洲（濠州）
+오스트레일리아|澳大利亞
+캔버라|坎培拉
+한국|韓國
+대한민국|大韓民國
+서울|首爾
+북한|北韓
+브라질|巴西
+브라질리아|巴西利亞
+인도|印度
+뉴델리|新德里
+W6 직업
+직업|職業
+선생님|老師
+교수님|教授
+조교|助教
+경찰|警察
+경찰서|警察局（警察署）
+파출소|派出所
+요리사|廚師（料理師）
+셰프|主廚 chef
+제과사|甜點師（製菓師）
+군인|軍人
+군악병|軍樂兵
+음악가|音樂家
+피아니스트|鋼琴家
+변호사|律師（辯護士）
+판사|法官（判事）
+연예인|藝人
+아이돌|偶像
+배우|演員
+교직원|教職員
+W10 한국 음식
+한국 음식|韓國食物
+라면|拉麵
+신라면|辛拉麵
+김밥|飯捲
+김밥천국|飯捲天國（店名）
+볶음밥|炒飯
+비빔밥|拌飯
+떡볶이|辣炒年糕
+엽기떡볶이|獵奇辣炒年糕（店名）
+한우|韓牛
+찌개|燉鍋
+된장찌개|大醬湯
+김치찌개|泡菜鍋
+부대찌개|部隊鍋
+W11 K-pop
+앨범|專輯 album
+입덕|入坑
+팬|粉絲 fan
+첫사랑|初戀
+공백기|空白期
+역주행|逆襲（排名回升）
+방송|播放（放送）
+콘서트|演唱會 concert
+W12 관광지
+관광지|觀光地
+유적지|古蹟（遺跡地）
+피라미드|金字塔
+케이블카|纜車
+놀이공원|遊樂園
+롤러코스터|雲霄飛車
+백화점|百貨公司
+국회의사당|國會議事堂
+스키장|滑雪場
+스노보드|滑雪板
+해수욕장|海水浴場
+워터파크|水上樂園
+캠핑장|露營場
+글램핑|豪華露營
+텐트|帳篷
+W13 고유어 숫자
+숫자|數字
+고유어|固有語
+하나|一（純韓文；接量詞變 한）
+둘|二（純韓文；接量詞變 두）
+셋|三（純韓文；接量詞變 세）
+넷|四（純韓文；接量詞變 네）
+다섯|五（純韓文）
+여섯|六（純韓文）
+일곱|七（純韓文）
+여덟|八（純韓文）
+아홉|九（純韓文）
+열|十（純韓文）
+몇|幾
+개|個
+명|名（人）
+병|瓶
+잔|杯
+그릇|碗
+마리|隻
+시|點（幾點）
+초콜릿|巧克力
+술|酒
+팀|團隊 team
+멤버|成員 member
+지금|現在
+W14 한자어 숫자
+한자어|漢字語
+일|一（漢字數字）
+이|二（漢字數字）
+삼|三（漢字數字）
+사|四（漢字數字）
+오|五（漢字數字）
+육|六（漢字數字）
+칠|七（漢字數字）
+팔|八（漢字數字）
+구|九（漢字數字）
+십|十（漢字數字）
+백|百
+천|千
+만|萬
+원|韓元
+달러|美元 dollar
+분|分鐘
+인분|人份
+호차|號車廂
+호선|號線
+년|年
+삼겹살|五花肉
+사계절|四季
+팥만두|紅豆饅頭
+의무 교육|義務教育
+일편단심|一片丹心
+작년|去年（昨年）
+꽃말|花語
+입맛|胃口
+입학|入學
+입문|入門
+助教例句
+라면이 맛있어요.|拉麵很好吃
+김밥 하나 주세요.|請給我一條飯捲
+볶음밥을 만들어요.|做炒飯
+비빔밥을 먹어요.|吃拌飯
+떡볶이가 있어요?|有辣炒年糕嗎？
+한우가 비싸요.|韓牛很貴
+된장찌개를 먹고 싶어요.|想吃大醬湯
+타이베이 101은 유적지가 아닙니다.|台北101不是古蹟
+마오쿵에서 케이블카를 탑니다.|在貓空搭纜車
+놀이공원이 재미가 없어요.|遊樂園不好玩
+백화점이 어디예요?|百貨公司在哪裡？
+국회의사당으로 가 주세요.|請載我到國會議事堂
+대만에는 스키장이 있어요?|台灣有滑雪場嗎？
+같이 해수욕장에 가요!|一起去海水浴場吧！
+캠핑장이 아주 예뻐요!|露營場很漂亮！
+초콜릿 한 개 주세요.|請給我一個巧克力
+몇 명이세요?|幾位？
+두 명입니다.|兩位
+저는 주스 세 병이 있습니다.|我有三瓶果汁
+술 네 잔 주세요.|請給我四杯酒
+라면 다섯 그릇만 주세요.|只要五碗拉麵
+우리 팀에 멤버가 여섯 명 있습니다.|我們團隊有六個成員
+저는 친구가 일곱 명 있습니다.|我有七個朋友
+지금은 여덟 시입니다.|現在是八點
+여기에 새 아홉 마리가 있습니다.|這裡有九隻鳥
+열 시에 만납니다.|十點見面
+일 분만 기다리세요.|請等一分鐘
+팥만두 이 인분 주세요.|請給我兩人份紅豆饅頭
+이 카메라는 삼백 달러입니다.|這台相機三百美元
+커피는 사천 원입니다.|咖啡四千韓元
+붕어빵은 한 개에 오백 원입니다.|鯛魚燒一個五百韓元
+육만 원만 있습니다.|只有六萬韓元
+자리는 칠 호차입니다.|座位在七號車廂
+팔 호선으로 가세요.|請搭八號線
+의무 교육은 구 년입니다.|義務教育是九年
+십 년 후에 만납시다.|十年後見吧
+의|的（所有格助詞）`;
+
+const MID=`期中單字
+코|鼻子
+카드|卡片；信用卡
+스키|滑雪 ski
+비키니|比基尼
+키스|親吻 kiss
+키보드|鍵盤 keyboard
+직업|職業
+선생님|老師
+경찰|警察
+요리사|廚師
+셰프|主廚 chef
+군인|軍人
+연예인|藝人
+교직원|教職員
+변호사|律師（辯護士）
+음악가|音樂家
+교수님|教授
+주말|週末
+오토바이|摩托車
+기타|吉他
+투수|投手
+티셔츠|T恤
+노트|筆記本 note
+코트|大衣 coat
+모니터|螢幕 monitor
+파리|巴黎；蒼蠅
+파|蔥
+우표|郵票
+기차표|火車票
+피|血
+피아노|鋼琴
+코피|鼻血
+커피|咖啡
+피자|披薩
+비자|簽證 visa
+소파|沙發
+무비자|免簽證
+아파요|痛、不舒服
+아파트|公寓
+파티|派對
+포크|叉子 fork
+카피|影印 copy
+초|蠟燭
+고추|辣椒
+차|茶；車
+녹차|綠茶
+차다|冷的
+코드|代碼 code
+그네|鞦韆
+과자|餅乾
+사과|蘋果
+카메라|相機
+케이크|蛋糕
+개|狗；個
+의자|椅子
+새|鳥；新的
+주사위|骰子
+시계|時鐘
+조류|鳥類
+서예|書法
+예|是 yes
+받침|終聲
+물고기|魚
+말|馬
+강|江、河
+공|球
+야구공|棒球（球）
+곰|熊
+친구|朋友
+가방|包包
+안경|眼鏡
+눈|眼睛；雪
+김치|泡菜
+달|月亮
+해|太陽
+별|星星
+스타|明星 star
+무례하다|無禮
+小考三
+바보|笨蛋
+바나나|香蕉
+비|雨
+우비|雨衣
+비누|肥皂
+보라|紫色
+두부|豆腐
+자|尺
+저기|那裡（遠）
+여자|女生
+모자|帽子
+지구|地球
+바지|褲子
+기자|記者
+부자|有錢人
+아버지|爸爸；父親
+아주|非常
+주머니|口袋
+아주머니|大嬸、阿姨
+아줌마|大嬸（口語）
+주스|果汁
+자다|睡覺
+여지|荔枝
+사다|買
+사자|獅子
+스시|壽司
+시|時；詩
+도시|城市（都市）
+가수|歌手
+뉴스|新聞 news
+버스|公車
+마우스|滑鼠
+미소|微笑
+러시아|俄羅斯
+사이다|汽水
+소주|燒酒
+허리|腰
+하나|一（純韓文）
+혀|舌頭
+호수|湖（湖水）
+오후|下午
+호두|核桃
+토끼|兔子
+아빠|爸爸（口語）
+꼬리|尾巴
+토마토|番茄
+게|螃蟹
+프랑스|法國
+이탈리아|義大利
+대만|台灣（漢字詞）
+일본|日本
+호주|澳洲（漢字詞）
+타이완|台灣（Taiwan）
+오스트레일리아|澳大利亞
+자음|子音
+포도|葡萄
+뽀뽀|親親
+머리띠|髮箍
+허리띠|腰帶
+치마|裙子
+치마바지|褲裙
+기차|火車
+한국|韓國
+브라질|巴西
+인도|印度
+싱가포르|新加坡
+인도네시아|印尼
+잎|葉子
+입|嘴巴
+일|一（漢字）；事情
+과|課
+제일과|第一課
+안녕하십니까|您好（正式）
+안녕하세요|你好
+인사|問候
+일반|一般
+표현|表達
+조교님|助教
+대화|對話
+小考二
+모두|全部；大家
+보기|例子
+가자|我們走吧
+여기요|這邊（叫店員）
+저기요|那個…（叫人）
+여기|這裡
+아기|嬰兒
+야구|棒球
+가구|傢俱
+고기|肉
+거기|那裡（離聽者近）
+다|都
+어디|哪裡
+가다|去
+오다|來
+라디오|收音機
+구두|皮鞋
+도로|道路
+구아바|芭樂
+자두|李子
+유자|柚子
+딸기|草莓
+귤|橘子
+민주|民主
+小考一
+여우|狐狸
+우유|牛奶
+이유|理由
+머리|頭；頭髮
+나무|樹
+하마|河馬
+이마|額頭
+무|蘿蔔
+이모|阿姨
+미모|美貌
+나|我（半語）
+너|你（半語）
+누나|姊姊（男生叫）
+나이|年齡
+미니|迷你
+오리|鴨子
+요리|料理
+우리|我們
+유리|玻璃
+아이|小孩
+바다|大海
+자기|自己
+나라|國家
+이|牙齒；二
+오|五
+오이|小黃瓜
+어머니|媽媽；母親
+다리|腿；橋
+나비|蝴蝶
+산|山
+하늘|天空
+구름|雲
+엄마|媽媽（口語）
+期中句子
+안녕하십니까?|您好（正式問候）
+처음 뵙겠습니다.|初次見面
+네, 안녕하십니까?|是的，您好
+만나서 반갑습니다.|很高興見到您
+안녕히 계십시오.|再見（自己要走，正式）
+다음 주에 뵙겠습니다.|下週見
+주말 잘 보내십시오.|祝您週末愉快（正式）
+안녕히 가세요.|再見（對要走的人說）
+주말 잘 지내세요.|週末愉快（一般）
+커피 하나요.|請給我一杯咖啡
+코피 나요.|流鼻血了
+티셔츠 사요.|買T恤
+기차표를 사요.|買火車票
+차가 아주 커요.|車子很大
+姓氏
+陳|진|천
+林|임|린
+李|이|리
+黃|황|황
+王|왕|왕
+楊|양|양
+許|허|쉬
+吳|오|우
+周|주|저우
+邱|구|추
+沈|심|선
+劉|유|류
+江|강|장
+莊|장|좡
+徐|서|쉬
+呂|여|뤼
+高|고|가오
+施|시|스
+石|석|스
+何|하|허
+曾|증|쩡
+饒|요|라오
+簡|간|젠
+謝|사|셰
+蔡|채|차이`;
+
+const GRAM=`저＿＿ 한국 사람입니다.|는|은|가|를|저 是母音結尾 → 는（主題）
+전화＿＿ 옵니다.|가|이|를|는|主格助詞：誰/什麼在做動作。화 母音結尾 → 가
+손님＿＿ 왔습니다.|이|가|을|는|主格助詞。님 子音結尾 → 이
+버스＿＿ 발을 밟았습니다.|에서|에|로|의|에서＝動作發生的地點
+버스에서 발＿＿ 밟았습니다.|을|를|이|은|受格助詞。발 子音結尾 → 을
+식당＿＿ 손님이 왔습니다.|에|에서|을|와|에＝目的地（來到哪裡）
+집＿＿ 돌아갑니다.|으로|로|에서|을|(으)로＝方向。집 子音結尾 → 으로
+친구＿＿ 내일 만납니다.|와|과|의|를|와/과＝和。구 母音結尾 → 와
+친구＿＿ 생일입니다.|의|와|가|에|의＝的（唸 [에]）
+책＿＿ 보세요.|을|를|이|은|책 子音結尾 → 을
+단어＿＿ 표현|와|과|를|의|단어 母音結尾 → 와
+사람＿＿ (主題)|은|는|이|를|子音結尾 → 은
+의사＿＿ (主題)|는|은|가|를|母音結尾 → 는
+저는 의사＿＿ 아닙니다.|가|이|를|는|N이/가 아닙니다。사 母音結尾 → 가
+저는 한국 사람＿＿ 아닙니다.|이|가|을|은|N이/가 아닙니다。람 子音結尾 → 이
+대답해 보십시＿＿.|오|요|우|어|-십시오 結尾一定是 오（跟 계십시오 一樣）
+안녕히 계십시＿＿.|오|요|어|우|-십시오 結尾是 오
+「請坐」|앉으세요|앉세요|안즈세요|앉아세요|子音結尾 → -으세요；앉 拼字有 ㄵ，[안즈세요] 只是發音
+「請聽」（듣다）|들으세요|듣으세요|듣세요|드세요|듣다 是 ㄷ 不規則：ㄷ 變 ㄹ → 들으세요
+「請唸」（읽다）|읽으세요|읽세요|일그세요|읽어세요|子音結尾 → -으세요
+「請寫」（쓰다）|쓰세요|쓰으세요|써세요|싸세요|母音結尾 → -세요
+「見面了」（만나다，格式體過去）|만났습니다|만나습니다|만났습니까|만납니다|過去：-았습니다，만나＋았 → 만났
+「踩了」（밟다，格式體過去）|밟았습니다|밟었습니다|밥았습니다|밟습니다|ㅏ 母音 → -았습니다
+「來了」（오다，格式體過去）|왔습니다|오았습니다|옸습니다|옵니다|오＋았 → 왔
+正式說「不是」（否定回答）|아니요|아니|응|네|아니요（正式）↔ 아니（半語）
+半語說「嗯／對」|응|네|예|아니요|응／어 是半語；네／예 是正式
+朋友幫忙，最正式的道謝|고맙습니다|고마워|고마워요|죄송합니다|고마워 → 고마워요 → 고맙습니다（越來越正式）
+在公車上踩到別人腳|죄송합니다|고맙습니다|어서 오세요|여보세요|죄송합니다＝對不起
+客人走進餐廳，店員說|어서 오세요|안녕히 가세요|여보세요|생일 축하합니다|어서 오세요＝歡迎光臨
+接電話第一句|여보세요|안녕히 계세요|어서 오세요|그렇습니까|여보세요＝喂
+朋友生日|생일 축하합니다|생일 축하 합니다|생일 축하해세요|생일 축합니다|축하합니다 中間不空格
+第一次見面（正式）|안녕하십니까?|안녕!|안녕히 가세요|여보세요|正式問候用 안녕하십니까
+兩個人都要回家，互相道別|안녕히 가세요|안녕히 계세요|안녕하십니까|어서 오세요|對方要走 → 가세요
+自己要走，對留下的人說|안녕히 계세요|안녕히 가세요|안녕!|여보세요|對方留下 → 계세요／계십시오
+「是嗎？」（會考）|그렇습니까?|그럿습니까?|그러씀니까?|그렇읍니까?|拼字是 그렇습니까，[그러씀니까] 是發音
+「哪個學校？」|어느 학교?|어디 학교?|무엇 학교?|누구 학교?|어느＝哪個，後面一定接名詞（관형사）
+「一個」接名詞|한 개|하나 개|일 개|한나 개|하나 → 한、둘 → 두（接名詞時）
+「兩個人」|두 명|둘 명|이 명|두울 명|둘 → 두
+A는 가수입니다. B는 배우입니다. 這裡的 는 表示|對比|主格|受格|所有|은/는 可表示對照、對比（A 和 B 不同人）
+美國人說的語言|영어|미국어|미국말|한국어|英語＝영어
+「韓國人」也可以說|한국인|한국 사람어|한국말|한국어|-인 只能接在名詞後面
+저는 의 는 是什麼助詞|主題助詞（보조사）|主格助詞|受格助詞|所有格助詞|主格是 이/가；은/는 是 보조사
+도 的意思|也|和|的|在|도＝也（보조사，添加）
+「明天見！」（半語）|내일 만나!|내일 만납니다|내일 만나요?|내일 만났습니다|半語：만나
+「請試著回答」|대답해 보십시오|대답해 보십시요|대답 보십시오|대답해 봅니다|-아/어 보다＝試著做
+「打擾了／失禮了」|실례합니다|실레합니다|실례함니다|시례합니다|拼寫是 ㅖ，[실례함니다] 是發音
+「沒關係」|괜찮습니다|괜찬습니다|괜찮읍니다|괜찮십니다|ㄶ 兩個字母都要寫；自己的狀態用 습
+「謝謝」（漢字詞 感謝）|감사합니다|감사합습니다|감사함니다|감사하습니다|하 沒有終聲 → ㅂ니다
+「恭喜畢業」|졸업 축하합니다|졸업 추카합니다|조럽 축하합니다|졸업 축합니다|축하 唸 [추카]，拼寫不變
+「我也是學生」|저도 학생입니다|저는도 학생입니다|저 도 학생입니다|저도 학생이 입니다|도 直接取代 는
+「金先生是醫生嗎？」|김 씨는 의사입니까?|김 씨가 의사입니다?|김씨는 의사입니다|김 씨는 의사입니까다?|씨 前面空格；問句 입니까
+「我不是學生」|저는 학생이 아닙니다|저는 학생가 아닙니다|저는 학생을 아닙니다|저는 학생 아닙니까|학생 有終聲 → 이
+「我不是醫生」|저는 의사가 아닙니다|저는 의사이 아닙니다|저는 의사를 아닙니다|저는 의사는 아닙니까|의사 沒有終聲 → 가
+【期中】初次見面|처음 뵙겠습니다|처음 봅겠습니다|처음 뵙겠십니다|처음 뵈겠습니다|뵙＝ㅂ＋ㅚ＋ㅂ；說自己的動作用 습
+【期中】很高興見到您|만나서 반갑습니다|만나서 반갑십니다|만나서 방갑습니다|만나서 반가습니다|반갑 的終聲 ㅂ；自己的感受用 습
+【期中】下週見|다음 주에 뵙겠습니다|다음 주에 뵙겠십니다|다음 주에 봅겠습니다|다음 쥬에 뵙겠습니다|에＝在（時間）
+【期中】祝您週末愉快（最正式）|주말 잘 보내십시오|주말 잘 보내습시오|주말 잘 보내십시요|주말 잘 보네십시오|請對方做 → 십시오；보내 是 ㅐ
+【期中】週末愉快（一般）|주말 잘 지내세요|주말 잘 지내새요|주말 잘 지네세요|주말 잘 지내십시요|-세요 永遠是 ㅔ；지내 是 ㅐ
+【期中】自己要離開，正式道別|안녕히 계십시오|안녕히 가십시오|안녕하 계십시오|안녕히 계시십시오|對方留下 → 계시다；계시다 已含 시
+【期中】請給我一杯咖啡|커피 하나요|코피 하나요|커피 한나요|커피 하나 해요|東西＋하나요
+【期中】買火車票|기차표를 사요|기차표가 사요|기차표을 사요|기차표를 싸요|를＝受格；사다 買、싸다 便宜
+【期中】車子很大|차가 아주 커요|차를 아주 커요|차가 아주 커피요|차가 아주 크요|가＝主格；크다 → 커요
+【期中】뵙 的母音是|ㅚ|ㅙ|ㅞ|ㅟ|뵙＝ㅂ＋ㅚ＋ㅂ
+【期中】「何」的韓式漢字音|하|허|호|화|何＝하（韓）／허（中）；許＝허（韓）
+【期中】「莊」的韓式漢字音|장|강|좡|정|莊 장、江 강（江的中文音才是 장）
+【新】「這是什麼？」|이것은 무엇입니까?|이것는 무엇입니까?|이것은 무엇입니다?|이거은 무엇입니까?|이것 有終聲 → 은；問句用 입니까
+【新】「這是書」|이것은 책입니다|이것은 책이입니다|이것는 책입니다|이것이 책입니까|N1은 N2입니다
+【新】離說話者近的「這個」|이것|그것|저것|어느 것|이것 近我、그것 近你、저것 離兩人都遠
+【新】離聽者近的「那個」|그것|이것|저것|무엇|그것＝靠近對方的東西
+【新】遠處的「那個」|저것|그것|이것|거기|저것＝離兩個人都遠
+【新】「我的」（謙稱）|제|저|저는|나|제＝저의，例：제 여동생 我的妹妹
+【新】「這位是誰？」的「位」|분|사람|씨|님|분＝尊稱的人（esteemed person）
+【新】「台灣的西瓜很便宜」|타이완의 수박이 싸요|타이완의 수박을 싸요|타이완에 수박이 싸요|타이완의 수박이 비싸요|의＝的；수박 有終聲 → 이（主格）
+【新】「韓國的草莓很便宜」|한국의 딸기가 싸요|한국의 딸기이 싸요|한국에 딸기가 싸요|한국의 딸기를 싸요|딸기 沒終聲 → 가
+【新】「書桌」|책상|책쌍|첵상|책장|拼寫 책상，[책쌍] 是發音
+【新】「妹妹」|여동생|남동생|언니|누나|여＝女、남＝男，加上 동생（弟妹）
+【新】「好吃」|맛있어요|마시써요|맛잇어요|맛있서요|拼寫 맛있어요，[마시써요] 是發音
+【新】「嘴巴」|입|입술|잎|일|입＝嘴巴；嘴唇是 입술
+【新】「九」（純韓文）|아홉|아호|아옵|아홈|終聲是 ㅂ：아홉
+【新】「一個巧克力」|초콜릿 한 개|초콜릿 하나 개|초콜릿 일 개|초콜릿 한나 개|固有語數字接量詞：하나 → 한
+【新】「兩位」|두 명|둘 명|이 명|두울 명|둘 → 두
+【新】「三瓶」|세 병|셋 병|삼 병|새 병|셋 → 세
+【新】「四杯」|네 잔|넷 잔|사 잔|내 잔|넷 → 네
+【新】「八點」|여덟 시|팔 시|여덜 시|여덥 시|幾點用固有語數字；拼寫 여덟（ㄼ）
+【新】「一分鐘」|일 분|한 분|하나 분|일 푼|分鐘用漢字語數字
+【新】「十點十分」|열 시 십 분|십 시 십 분|열 시 열 분|십 시 열 분|點用固有語、分用漢字語
+【新】「四千韓元」|사천 원|네천 원|넷천 원|사철 원|錢用漢字語數字
+【新】「七號車廂」|칠 호차|일곱 호차|칠 호자|치 호차|號碼用漢字語數字
+【新】「九年」|구 년|아홉 년|구 연|구 녁|年用漢字語數字
+【新】「幾位？」|몇 명이세요?|멷 명이세요?|몇 병이세요?|무엇 명이세요?|몇＝幾；拼寫 ㅊ，[면] 是發音
+【新】「台北101不是古蹟」|타이베이 101은 유적지가 아닙니다|타이베이 101은 유적지이 아닙니다|타이베이 101는 유적지가 아닙니다|타이베이 101은 유적지가 아님니다|지 沒終聲 → 가 아닙니다；101 唸 [일공이른]
+【新】「想吃大醬湯」|된장찌개를 먹고 싶어요|된장찌개을 먹고 싶어요|된장찌개를 먹고 시퍼요|된장찌게를 먹고 싶어요|개 沒終聲 → 를；찌개 是 ㅐ
+【新】濁音化：ㄱㄷㅂㅈ 在哪裡會唸成濁音 [g][d][b][dʒ]|母音之間，或在終聲 ㄴㄹㅁㅇ 後面|只在字首|在終聲 ㄱㄷㅂ 後面|在 ㅎ 前面|例：자두、구아바、유자（母音間）、딸기、일본、인도（ㄴㄹㅁㅇ 後）`;
+
+const PRON=`같이|가치|가티|갇이|口蓋音化：ㄷ/ㅌ＋이 → 지/치
+학교|학꾜|하교|학교（不變）|硬音化：ㄱ＋ㄱ → ㄲ
+식당|식땅|시당|싱당|硬音化：ㄱ＋ㄷ → ㄸ
+낚시|낙씨|낙시|나끄시|ㄲ 終聲唸 ㄱ，再硬音化 ㅅ → ㅆ
+있다|읻따|이따|있다（不變）|ㅆ 終聲唸 ㄷ，ㄷ＋ㄷ → ㄸ
+밟다|밥따|발따|밟다（不變）|ㄼ 在這裡唸 ㅂ，再硬音化
+물고기|물꼬기|물고기（不變）|무고기|要記：唸 [물꼬기]
+국내|궁내|국내（不變）|구내|鼻音化：ㄱ＋ㄴ → ㅇ
+한국말|한궁말|한국말（不變）|한구말|鼻音化：ㄱ＋ㅁ → ㅇ
+거짓말|거진말|거짇말|거지말|鼻音化：ㄷ（ㅅ）＋ㅁ → ㄴ
+맞는|만는|맏는|마즌|鼻音化：ㄷ（ㅈ）＋ㄴ → ㄴ
+입니다|임니다|입니다（不變）|이니다|鼻音化：ㅂ＋ㄴ → ㅁ
+사람입니다|사라밈니다|사람임니다|사라미니다|連音＋鼻音化
+연습문제|연슴문제|연습문제（不變）|연스문제|鼻音化：ㅂ＋ㅁ → ㅁ
+좋다|조타|조따|좋다（不變）|ㅎ＋ㄷ → ㅌ（送氣，不是硬音）
+그렇습니까|그러씀니까|그러습니까|그럳습니까|ㅎ＋ㅅ → ㅆ，ㅂ＋ㄴ → ㅁ
+넣으세요|너으세요|너흐세요|넌으세요|ㅎ＋母音 → ㅎ 不發音
+좋아요|조아요|조하요|조타요|ㅎ＋母音 → ㅎ 不發音
+대답하세요|대다파세요|대답하세요（不變）|대다바세요|ㅂ＋ㅎ → ㅍ
+부엌|부억|부엌（不變）|부언|七終聲：ㅋ → ㄱ
+옷|옫|옷（不變）|오|七終聲：ㅅ → ㄷ
+낮|낟|낮（不變）|난|七終聲：ㅈ → ㄷ
+빛|빋|빛（不變）|빈|七終聲：ㅊ → ㄷ
+꽃|꼳|꽃（不變）|꼰|七終聲：ㅊ → ㄷ
+밭|받|밭（不變）|반|七終聲：ㅌ → ㄷ
+앞|압|앞（不變）|암|七終聲：ㅍ → ㅂ
+잎|입|잎（不變）|임|七終聲：ㅍ → ㅂ
+숲|숩|숲（不變）|숨|七終聲：ㅍ → ㅂ
+히읗|히읃|히응|히으|七終聲：ㅎ → ㄷ
+무늬|무니|무늬|무네|의 前面有子音 → [이]
+희망|히망|희망（不變）|해망|의 前面有子音 → [이]
+희다|히다|희다（不變）|헤다|의 前面有子音 → [이]
+의사|의사|이사|에사|의 在字首 → [의]
+예의|예이|예에|예으|의 不在字首 → 可唸 [이]
+이의|이이|이에|이으|의 不在字首 → 可唸 [이]
+나의 바지|나에 바지|나이 바지|나으 바지|所有格助詞 의 → 可唸 [에]
+앉으세요|안즈세요|안즈쎄요|안으세요|連音：ㄵ 的 ㅈ 移到下一字
+사람은|사라믄|사람은（不變）|사라는|連音：終聲 ㅁ 移到母音前
+백화점|배콰점|배과점|배카점|ㄱ＋ㅎ → ㅋ
+축하합니다|추카함니다|축하함니다|추카합니다|ㄱ＋ㅎ → ㅋ；ㅂ＋ㄴ → ㅁ
+국회의사당|구쾨의사당|국회의사당（不變）|구회의사당|ㄱ＋ㅎ → ㅋ
+유적지|유적찌|유적지（不變）|유저기|硬音化：ㄱ＋ㅈ → ㅉ
+해수욕장|해수욕짱|해수욕장（不變）|해수요짱|硬音化：ㄱ＋ㅈ → ㅉ
+놀이공원|노리공원|놀이공원（不變）|노이공원|連音：ㄹ 移到 이 前
+집으로|지브로|집으로（不變）|집브로|連音
+발을|바를|발을（不變）|발를|連音
+고맙습니다|고맙씀니다|고마씀니다|고맙습니다（不變）|硬音化＋鼻音化
+괜찮습니다|괜찬씀니다|괜찬습니다|괜차는니다|ㅎ＋ㅅ → ㅆ；ㅂ＋ㄴ → ㅁ
+계십시오|계십씨오|계시시오|계십시오（不變）|硬音化：ㅂ＋ㅅ → ㅆ
+알겠습니다|알겓씀니다|알게씀니다|알겠습니다（不變）|ㅆ 唸 ㄷ，再硬音化＋鼻音化
+처음 만났습니다|처음 만낟씀니다|처음 만나씀니다|처음 만났습니다（不變）|ㅆ 唸 ㄷ，再硬音化＋鼻音化
+한국인|한구긴|한국인（不變）|한궁인|連音
+언어|어너|언어（不變）|어어|連音
+듣고|듣꼬|드고|듣고（不變）|硬音化：ㄷ＋ㄱ → ㄲ
+읽고|일꼬|익고|읽고（不變）|ㄺ 在 ㄱ 前唸 ㄹ，再硬音化
+책을|채글|책을（不變）|채걸|連音
+실례합니다|실례함니다|실레합니다|시례함니다|ㅂ＋ㄴ → ㅁ；례 照唸
+무릎|무릅|무릎（不變）|무르|七終聲：ㅍ → ㅂ
+옆|엽|옆（不變）|염|七終聲：ㅍ → ㅂ
+끝|끋|끝（不變）|끈|七終聲：ㅌ → ㄷ
+밑|믿|밑（不變）|민|七終聲：ㅌ → ㄷ
+겉|걷|겉（不變）|건|七終聲：ㅌ → ㄷ
+낯|낟|낯（不變）|난|ㅊ → ㄷ：낫、낮、낯、낟 都唸 [낟]
+빚|빋|빚（不變）|빈|ㅈ → ㄷ：빗、빚、빛 都唸 [빋]
+낱말|난말|낟말|날말|ㅌ 唸 ㄷ，再鼻音化 ㄷ＋ㅁ → ㄴ
+겉옷|거돋|거톳|겉옫|겉 先唸 [걷]，옷 是獨立的字，所以 [거돋]
+맛있어요|마시써요|맛이써요|마싰어요|連音：ㅅ、ㅆ 移到母音前
+씻다|씯따|씻다（不變）|시따|ㅅ 唸 ㄷ，再硬音化
+이것은|이거슨|이것은（不變）|이거흔|連音
+무엇입니까|무어심니까|무엇임니까|무어십니까|連音＋鼻音化
+책상|책쌍|책상（不變）|채상|硬音化：ㄱ＋ㅅ → ㅆ
+목걸이|목꺼리|목걸이（不變）|모거리|硬音化＋連音
+타이완의|타이와네|타이완의（不變）|타이와니|所有格 의 唸 [에]，再連音
+입학|이팍|입학（不變）|이학|激音化：ㅂ＋ㅎ → ㅍ
+좋지만|조치만|좋지만（不變）|조지만|激音化：ㅎ＋ㅈ → ㅊ
+입문|임문|입문（不變）|이문|鼻音化：ㅂ＋ㅁ → ㅁ
+작년|장년|작년（不變）|자견|鼻音化：ㄱ＋ㄴ → ㅇ
+꽃말|꼰말|꼳말|꼬말|ㅊ 唸 ㄷ，再鼻音化 → ㄴ
+입맛|임맏|입맛（不變）|임맛|鼻音化＋七終聲
+숫자|숟짜|숫자（不變）|수자|ㅅ 唸 ㄷ，再硬音化
+김밥|김빱|김밥（不變）|김받|要記：[김빱]
+비빔밥|비빔빱|비빔밥（不變）|비빈밥|要記：[비빔빱]
+떡볶이|떡뽀끼|떡보끼|떡볶이（不變）|硬音化＋連音
+볶음밥|보끔밥|복음밥|볶음빱|連音：ㄲ 移到 음
+한우|하누|한우（不變）|한누|連音
+한국 음식|한구금식|한국 음식（不變）|한궁음식|連音
+할아버지|하라버지|할아버지（不變）|하아버지|連音
+몇 명|면 명|멷 명|몇 명（不變）|ㅊ 唸 ㄷ，再鼻音化
+다섯 그릇만|다섣 끄른만|다섯 그릇만（不變）|다서 그른만|七終聲＋硬音化＋鼻音化
+여섯 명|여선 명|여섣 명|여서 명|ㅅ 唸 ㄷ，再鼻音化
+일곱 명|일곰 명|일곱 명（不變）|일고 명|鼻音化：ㅂ＋ㅁ → ㅁ
+아홉 마리|아홈 마리|아홉 마리（不變）|아호 마리|鼻音化：ㅂ＋ㅁ → ㅁ
+여덟 시|여덜 씨|여덥 시|여덜 시|ㄼ 唸 ㄹ；시 變硬音
+열 시|열 씨|열 시（不變）|여 시|要記：[열 씨]
+삼백 달러|삼백딸러|삼백 달러（不變）|삼배 달러|硬音化：ㄱ＋ㄷ → ㄸ
+사천 원|사처눤|사천 원（不變）|사천눤|連音
+오백 원|오배권|오백 원（不變）|오백권|連音
+육만 원|융마눤|육마눤|육만 원（不變）|鼻音化＋連音
+팥만두|판만두|팓만두|팥만두（不變）|ㅌ 唸 ㄷ，再鼻音化
+십 년|심 년|십 년（不變）|신 년|鼻音化：ㅂ＋ㄴ → ㅁ
+교육은|교유근|교육은（不變）|교육근|連音
+만납시다|만납씨다|만납시다（不變）|만나시다|硬音化：ㅂ＋ㅅ → ㅆ
+있습니다|읻씀니다|이씀니다|있습니다（不變）|ㅆ 唸 ㄷ，硬音化＋鼻音化`;
+
+const SETS=[['짐','집'],['앞','안'],['밭','방'],['남','낮'],['빈','빛'],['숲','숨'],['의자','여자'],['기자','과자'],['시제','시계'],['호수','호주','호두'],['오리','우리','유리','요리'],['코피','커피'],['피자','비자'],['코트','코드'],['입','잎','일'],['공','곰','강'],['이모','이마','하마'],['바지','바다','바보'],['카드','코드','카피'],['자다','차다','짜다'],['지다','치다','찌다'],['개다','캐다','깨다'],['불','풀','뿔'],['달','탈','딸'],['살','쌀'],['사다','싸다'],['도끼','토끼'],['시','씨'],['방','빵'],['잠','참','삼'],['발','팔'],['봄','몸'],['개','게'],['일번','일반','일분'],['가자','가짜'],['오빠','뼈'],['누나','언니']];
+
+const K='kr-final-1215';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let store={};try{store=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(store))}catch(e){}};
+let st={};try{st=JSON.parse(localStorage.getItem(K+'-st')||'{}')}catch(e){}
+for(const[id,r]of Object.entries(store))if(!st[id])st[id]={a:r.n,w:r.n,s:0};
+const rec=(id,ok)=>{const r=st[id]||(st[id]={a:0,w:0,s:0});r.a++;if(ok)r.s++;else{r.w++;r.s=0}try{localStorage.setItem(K+'-st',JSON.stringify(st))}catch(e){}};
+const LV=['未練習','不熟','學習中','熟練'];
+const lvl=id=>{const r=st[id];if(!r||!r.a)return 0;return r.s>=3?3:r.s>=1?2:1};
+const miss=(id,label,sub,ko)=>{const r=store[id]||{n:0};r.n++;r.label=label;r.sub=sub;r.ko=ko||'';store[id]=r;save()};
+
+const ITEMS=[];const seen=new Set();
+const kind=g=>/句子|常用句|題目|例句/.test(g)?'句':g==='姓氏'?'姓':'w';
+for(const[txt,sc]of[[VOC,'末'],[MID,'中']]){let g='';for(const l of txt.split('\n')){if(!l.includes('|')){g=l.trim();continue}const p=l.split('|');
+if(g==='姓氏'){ITEMS.push({id:'s:'+p[0]+'韓',ko:p[1],zh:p[0]+'　韓式漢字音',g,s:sc,k:'姓'},{id:'s:'+p[0]+'中',ko:p[2],zh:p[0]+'　中文發音',g,s:sc,k:'姓'});continue}
+const key=sc+g+p[0];if(seen.has(key))continue;seen.add(key);ITEMS.push({id:'v:'+p[0],ko:p[0],zh:p[1],g,s:sc,k:kind(g)})}}
+const SCOPES=[['末','期末新範圍'],['中','期中範圍'],['全','全部']];
+const RANK={'11/3':1,'常用句':2,'11/10':2,'11/17':3,'子音名稱':3,'終聲':3.5,'11/24':4,'第2課':4,'句子':5,'12/1':5,'題目指示':6,'12/8':6,'12/15':8,'12/15句子':8,'第3課':8,'W4 과일':.5,'W5 나라':.6,'W6 직업':.7,'W10 한국 음식':2,'W11 K-pop':3,'W12 관광지':4,'W13 고유어 숫자':5,'W14 한자어 숫자':6,'助教例句':5.5};
+const rk=i=>i.s==='中'?0:(RANK[i.g]??4);
+const groupsOf=()=>{const gs=[...new Set(ITEMS.filter(i=>S.scope==='全'||i.s===S.scope).map(i=>i.g))];return['全部',...(S.scope==='中'?gs:gs.sort((a,b)=>(RANK[b]??0)-(RANK[a]??0)))]};
+const GQ=GRAM.split('\n').map((l,i)=>{const p=l.split('|');return{id:'g:'+i,q:p[0],a:p[1],w:p.slice(2,5),ex:p[5]}});
+const PQ=PRON.split('\n').map((l,i)=>{const p=l.split('|');return{id:'p:'+i,q:p[0],a:'['+p[1]+']',w:p.slice(2,4).map(x=>x.includes('不變')?x:'['+x+']'),ex:p[4]}});
+
+/* speech */
+let voice=null,kv=[],vpref='',rate=.9;
+try{vpref=localStorage.getItem(K+'-v')||'';rate=+(localStorage.getItem(K+'-r')||.9)}catch(e){}
+const BAD=/eloquence|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|bahh|fred|junior|kathy|ralph/i;
+const vscore=v=>(BAD.test(v.name)?-50:0)+(/premium|enhanced|加強|고급|natural|neural|online/i.test(v.name)?20:0)+(/yuna|sora|google|sunhi|injoon|heami|유나/i.test(v.name)?10:0)+(v.localService?1:0);
+const pickV=()=>{try{const vs=speechSynthesis.getVoices();kv=vs.filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a));voice=kv.find(v=>v.name===vpref)||kv[0]||null;drawV(vs.length)}catch(e){$('#voiceNote').textContent='這個瀏覽器不支援語音。'}};
+function drawV(n){const el=$('#voiceNote');if(!kv.length){el.textContent=n?'這台裝置沒有韓文語音，發音按鈕可能沒有聲音。':'';return}
+el.innerHTML=`<label>語音 <select id="vsel">${kv.map(v=>`<option ${v===voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>　<label>速度 <select id="rsel">${[[.7,'慢'],[.9,'正常'],[1,'快']].map(([r,t])=>`<option value="${r}" ${r==rate?'selected':''}>${t}</option>`).join('')}</select></label>　<button class="say" data-say="안녕하세요. 만나서 반갑습니다.">試聽</button>`}
+document.addEventListener('change',e=>{if(e.target.id==='vsel'){voice=kv.find(v=>v.name===e.target.value)||voice;try{localStorage.setItem(K+'-v',voice.name)}catch(x){}say('안녕하세요')}if(e.target.id==='rsel'){rate=+e.target.value;try{localStorage.setItem(K+'-r',rate)}catch(x){}say('안녕하세요')}});
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[?!]/g,'.'));u.lang='ko-KR';u.rate=rate;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+
+/* hangul */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const CMB={'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+const isC=t=>CHO.includes(t)&&t.length===1,isV=t=>JUNG.includes(t)&&t.length===1;
+function compose(ts){let o='',i=0;while(i<ts.length){const t=ts[i];if(isC(t)&&isV(ts[i+1])){let c=CHO.indexOf(t),v=JUNG.indexOf(ts[i+1]),j='';i+=2;if(isC(ts[i])&&JONG.includes(ts[i])&&!isV(ts[i+1])){j=ts[i];i++;if(isC(ts[i])&&CMB[j+ts[i]]&&!isV(ts[i+1])){j=CMB[j+ts[i]];i++}}o+=String.fromCharCode(0xAC00+c*588+v*28+JONG.indexOf(j))}else{o+=t;i++}}return o}
+const jamo=s=>[...s].flatMap(ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return[ch];return[CHO[Math.floor(c/588)],JUNG[Math.floor(c%588/28)],JONG[c%28]].filter(Boolean)});
+const norm=s=>s.replace(/[?.!,？。！，]/g,'').replace(/\s+/g,' ').trim();
+
+/* state */
+const TABS=[['card','單字卡'],['choice','選擇題'],['spell','拼寫'],['listen','聽辨'],['gram','文法'],['pron','發音規則'],['table','總表'],['wrong','錯題本']];
+let S={tab:'card',range:'全部',only:false,scope:'末',per:'20'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K+'-ui')||'{}'))}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(K+'-ui',JSON.stringify({tab:S.tab,range:S.range,only:S.only,scope:S.scope,per:S.per}))}catch(e){}};
+const M={};
+
+function pool(){let p=ITEMS.filter(i=>S.scope==='全'||i.s===S.scope);if(S.range!=='全部')p=p.filter(i=>i.g===S.range);else{const b=new Map();for(const i of p){const o=b.get(i.id);if(!o||rk(i)>rk(o))b.set(i.id,i)}p=[...b.values()]}if(S.only)p=p.filter(i=>store[i.id]);return p}
+const lim=n=>S.per==='全部'?n:Math.min(n,+S.per);
+function deckFor(k,items){if(!M[k]||M[k].key!==S.scope+S.range+S.only+S.per){M[k]={key:S.scope+S.range+S.only+S.per,deck:pick(items,lim(items.length),it=>(it.s==='中'?.6:1+rk(it)/8*3)*[1.2,1.8,1,.5][lvl(it.id)]),i:0,score:0,n:0}}return M[k]}
+function pick(a,n,w){return shuf(a.map(x=>[Math.random()**(1/w(x)),x]).sort((p,q)=>q[0]-p[0]).slice(0,n).map(x=>x[1]))}
+
+function bar(){const pr=!['table','wrong'].includes(S.tab);$('#per').style.display=pr?'':'none';$('#per').innerHTML='<span class="note" style="align-self:center;margin:0 4px 0 0">每輪題數（優先抽較新的內容和不熟的字）</span>'+['10','20','30','50','全部'].map(n=>`<button class="chip" aria-pressed="${S.per===n}" data-per="${n}">${n}</button>`).join('');if(!groupsOf().includes(S.range))S.range='全部';
+$('#tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${t}</button>`).join('');
+const uses=['card','choice','spell'].includes(S.tab);
+$('#ranges').style.display=$('#scope').style.display=uses?'':'none';
+$('#scope').innerHTML=SCOPES.map(([k,t])=>`<button class="chip sc" aria-pressed="${S.scope===k}" data-scope="${k}">${t}</button>`).join('');
+$('#ranges').innerHTML=groupsOf().map(g=>`<button class="chip" aria-pressed="${S.range===g}" data-range="${esc(g)}">${esc(g)}</button>`).join('')+`<button class="chip" aria-pressed="${S.only}" data-only="1">只練錯題</button>`;
+}
+
+const head=(m,len)=>`<div class="count"><span>${Math.min(m.i+1,len)} / ${len}</span><span>${m.n?`答對 ${m.score} / ${m.n}`:''}</span></div><div class="prog"><i style="width:${Math.round(Math.min(m.i,len)/len*100)}%"></i></div>`;
+const empty=()=>`<p class="mid">${S.only?'這個範圍還沒有錯題。':'沒有題目。'}</p>`;
+
+/* card */
+let front='zh',flip=false;
+function rCard(){const p=pool();if(!p.length)return empty();const m=deckFor('card',p);if(m.i>=m.deck.length)return done(m,'card');const it=m.deck[m.i];
+$('#opts').innerHTML=`<button class="chip" aria-pressed="${front==='zh'}" data-front="zh">先看中文</button><button class="chip" aria-pressed="${front==='ko'}" data-front="ko">先看韓文</button>`;
+const showKo=front==='ko'||flip,showZh=front==='zh'||flip;
+return head(m,m.deck.length)+`<button class="card" data-act="flip" aria-label="翻面">${showKo?`<div class="big ko">${esc(it.ko)}</div>`:''}${showZh?`<div class="${showKo?'mid':'big'}">${esc(it.zh)}</div>`:''}${!flip?'<div class="note" style="text-align:center">點一下翻面</div>':''}</button>
+<div class="row"><button class="btn" data-say="${esc(it.ko)}">發音</button><button class="btn warn" data-act="nope">不熟</button><button class="btn pri" data-act="know">會了</button></div><p class="note" style="text-align:center">${esc(it.g)}</p>`}
+
+/* choice */
+let dir='zh2ko';
+function distract(it,all){const same=all.filter(x=>x!==it&&x.k===it.k&&x.zh!==it.zh&&x.ko!==it.ko);const ja=jamo(it.ko);const len=it.ko.length;
+const sc=same.map(x=>{const jb=jamo(x.ko);let s=0;ja.forEach(j=>{if(jb.includes(j))s++});s-=Math.abs(x.ko.length-len)*2;return[s+Math.random()*2,x]}).sort((a,b)=>b[0]-a[0]);return shuf(sc.slice(0,8)).slice(0,3).map(a=>a[1])}
+function rChoice(){const p=pool();if(!p.length)return empty();const m=deckFor('choice',p);if(m.i>=m.deck.length)return done(m,'choice');const it=m.deck[m.i];
+if(!m.opts||m.cur!==it){m.cur=it;m.opts=shuf([it,...distract(it,ITEMS)]);m.ans=null}
+$('#opts').innerHTML=`<button class="chip" aria-pressed="${dir==='zh2ko'}" data-dir="zh2ko">中文 → 韓文</button><button class="chip" aria-pressed="${dir==='ko2zh'}" data-dir="ko2zh">韓文 → 中文</button>`;
+const q=dir==='zh2ko'?`<div class="big">${esc(it.zh)}</div>`:`<div class="big ko">${esc(it.ko)}</div><div class="row" style="margin:0"><button class="say" data-say="${esc(it.ko)}">再聽一次</button></div>`;
+return head(m,m.deck.length)+q+`<div class="opts">${m.opts.map((o,k)=>{let c='';if(m.ans!=null){if(o===it)c='ok';else if(k===m.ans)c='no'}return`<button class="opt ${dir==='zh2ko'?'ko':''} ${c}" data-pick="${k}" ${m.ans!=null?'disabled':''}>${esc(dir==='zh2ko'?o.ko:o.zh)}</button>`}).join('')}</div>`+(m.ans!=null?`<div class="fb ${m.opts[m.ans]===it?'ok':'no'}"><b class="ko">${esc(it.ko)}</b>　${esc(it.zh)} <button class="say" data-say="${esc(it.ko)}">發音</button></div><div class="row"><button class="btn pri" data-act="next">下一題</button></div>`:'')}
+function done(m,k){return`<p class="big">${m.score} / ${m.n}</p><p class="mid">這一輪結束了</p><div class="row"><button class="btn pri" data-again="${k}">再來一輪</button></div>`}
+
+/* spell */
+let smode='read';
+function rSpell(){const p=pool();if(!p.length)return empty();const m=deckFor('spell',p);if(m.i>=m.deck.length)return done(m,'spell');const it=m.deck[m.i];if(m.cur!==it){m.cur=it;m.buf=[];m.res=null;if(smode==='listen')setTimeout(()=>say(it.ko),200)}
+$('#opts').innerHTML=`<button class="chip" aria-pressed="${smode==='read'}" data-smode="read">看中文拼</button><button class="chip" aria-pressed="${smode==='listen'}" data-smode="listen">聽寫</button>`;
+const txt=compose(m.buf);
+const prompt=smode==='read'?`<div class="big" style="font-size:30px">${esc(it.zh)}</div>`:`<div class="row" style="margin:8px 0"><button class="btn pri" data-say="${esc(it.ko)}">播放</button></div>`;
+let fb='';if(m.res){const r=m.res;fb=`<div class="fb ${r==='no'?'no':'ok'}">${r==='ok'?'正確！':r==='sp'?'字對了，空格再注意一下：':'正確答案：'} <b class="ko" style="font-size:20px">${esc(it.ko)}</b>　${esc(it.zh)} <button class="say" data-say="${esc(it.ko)}">發音</button></div><div class="row">${r==='no'?'<button class="btn" data-act="retry">再拼一次</button>':''}<button class="btn pri" data-act="snext">下一題</button></div>`}
+const kb=['ㄱㄴㄷㄹㅁㅂㅅ','ㅇㅈㅊㅋㅌㅍㅎ','ㄲㄸㅃㅆㅉ','ㅏㅑㅓㅕㅗㅛㅜ','ㅠㅡㅣㅐㅒㅔㅖ','ㅘㅙㅚㅝㅞㅟㅢ'].map((r,n)=>[...r].map(c=>`<button class="${isV(c)?'v':''}" data-k="${c}">${c}</button>`).join('')+(n===2?'<button class="w2" data-k=" ">空格</button>':'')).join('');
+return head(m,m.deck.length)+prompt+`<div class="out ko" aria-live="polite">${esc(txt)}<span class="cur"></span></div>`+(m.res?fb:`<div class="kb">${kb}<button class="w2" data-k="⌫" aria-label="刪除">⌫ 刪除</button><button class="w5 go" data-act="check">檢查</button></div><div class="row" style="margin-top:8px"><button class="say" data-act="clear">清除</button><button class="say" data-act="giveup">看答案</button></div>`)}
+
+/* listen */
+function rListen(){$('#opts').innerHTML='';const m=(M.listen&&M.listen.per===S.per)?M.listen:(M.listen={i:0,score:0,n:0,per:S.per});const L=S.per==='全部'?50:+S.per;if(m.fin)return done(m,'listen');if(!m.set){m.set=SETS[Math.floor(Math.random()*SETS.length)];m.t=m.set[Math.floor(Math.random()*m.set.length)];m.ans=null;setTimeout(()=>say(m.t),200)}
+const zh=w=>(ITEMS.find(i=>i.ko===w)||{}).zh||'';
+return`<div class="count"><span>${Math.min(m.n+(m.ans?0:1),L)} / ${L}　平音／送氣音／硬音</span><span>${m.n?`答對 ${m.score} / ${m.n}`:''}</span></div><div class="row"><button class="btn pri" data-say="${esc(m.t)}">再聽一次</button></div><div class="opts">${m.set.map(w=>{let c='';if(m.ans){if(w===m.t)c='ok';else if(w===m.ans)c='no'}return`<button class="opt ko ${c}" data-lis="${esc(w)}" ${m.ans?'disabled':''}>${esc(w)}${m.ans?`<span style="font-size:15px;color:var(--mut)">　${esc(zh(w))}</span>`:''}</button>`}).join('')}</div>`+(m.ans?`<div class="row">${m.set.map(w=>`<button class="say ko" data-say="${esc(w)}">聽 ${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn pri" data-act="lnext">下一題</button></div>`:'')}
+
+/* mc for gram/pron */
+function rMC(k,Q,title){$('#opts').innerHTML='';const m=(M[k]&&M[k].per===S.per)?M[k]:(M[k]={deck:pick(Q,lim(Q.length),q=>(1+2*Q.indexOf(q)/Q.length)*[1.2,1.8,1,.5][lvl(q.id)]),i:0,score:0,n:0,per:S.per});if(m.i>=m.deck.length)return done(m,k);const it=m.deck[m.i];if(m.cur!==it){m.cur=it;m.o=shuf([it.a,...it.w]);m.ans=null}
+const ko=k==='pron';
+return head(m,m.deck.length)+`<p class="note">${title}</p><p class="q ko" style="${ko?'font-size:32px;font-weight:700;text-align:center':''}">${esc(it.q)}</p>${ko?`<div class="row" style="margin:4px 0"><button class="say" data-say="${esc(it.q)}">聽發音</button></div>`:''}<div class="opts">${m.o.map((o,i)=>{let c='';if(m.ans!=null){if(o===it.a)c='ok';else if(i===m.ans)c='no'}return`<button class="opt ko ${c}" data-mc="${i}" ${m.ans!=null?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`+(m.ans!=null?`<div class="fb ${m.o[m.ans]===it.a?'ok':'no'}"><b>${esc(it.a)}</b>　${esc(it.ex)}</div><div class="row"><button class="btn pri" data-act="mnext">下一題</button></div>`:'')}
+
+/* wrong */
+let clearArm=false;
+function rWrong(){$('#opts').innerHTML='';const e=Object.entries(store).sort((a,b)=>b[1].n-a[1].n);if(!e.length)return`<p class="mid">還沒有錯題。做題時答錯，或單字卡按「不熟」，就會記在這裡。</p>`;
+return`<div class="count"><span>共 ${e.length} 題，錯越多次排越前面</span></div><ul class="list">${e.map(([id,r])=>`<li><div><b class="ko">${esc(r.label)}</b><div class="note" style="margin:0">${esc(r.sub)}</div></div>${r.ko?`<button class="say" data-say="${esc(r.ko)}">發音</button>`:''}<span class="n">${r.n} 次</span></li>`).join('')}</ul><div class="row"><button class="btn warn" data-act="clearw">${clearArm?'確定要清空？再按一次':'清空錯題本'}</button></div><p class="note" style="text-align:center">錯題只存在這個瀏覽器裡。單字卡、選擇題、拼寫可以按「只練錯題」。</p>`}
+
+/* table */
+const T={type:'全部',scope:'全',lv:'全部',sort:'錯誤率',q:''};
+const ROWS=(()=>{const out=[],seen=new Set();for(const i of ITEMS){if(seen.has(i.id))continue;seen.add(i.id);out.push({id:i.id,ko:i.ko,zh:i.zh,type:i.k==='句'?'句子':i.k==='姓'?'姓氏':'單字',sc:ITEMS.filter(x=>x.id===i.id).map(x=>x.s).join(''),g:i.g,say:i.ko})}
+GQ.forEach(q=>out.push({id:q.id,ko:q.q.replace('【期中】',''),zh:'答案：'+q.a,type:'文法',sc:q.q.startsWith('【期中】')?'中':'末',g:'文法'}));
+PQ.forEach(q=>out.push({id:q.id,ko:q.q,zh:'唸 '+q.a+'　'+q.ex,type:'發音',sc:'末',g:'發音',say:q.q}));return out})();
+const sel=(k,arr)=>`<label class="tf">${({type:'類型',scope:'範圍',lv:'熟練度',sort:'排序'})[k]}<select data-tf="${k}">${arr.map(([v,t])=>`<option value="${v}" ${T[k]===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+function rTable(){$('#opts').innerHTML='';
+return`<div class="tctl">${sel('type',['全部','單字','句子','文法','發音','姓氏'].map(x=>[x,x]))}${sel('scope',[['全','全部'],['末','期末新範圍'],['中','期中範圍']])}${sel('lv',['全部',...LV].map(x=>[x,x]))}${sel('sort',[['錯誤率','錯誤率 高→低'],['錯誤次數','錯誤次數 多→少'],['熟練度','熟練度 低→高'],['原順序','原順序']])}</div><input id="tq" type="search" placeholder="搜尋韓文或中文" value="${esc(T.q)}"><div id="tbody"></div>
+<details class="bk"><summary>紀錄備份與還原</summary><p class="note">紀錄存在這個瀏覽器裡。換裝置、換瀏覽器、或打開新下載的檔案之前，先按「複製備份碼」，到新的地方貼上還原。還原會合併，保留作答次數比較多的那份，不會蓋掉現有紀錄。</p>
+<div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn" data-act="bkcopy">複製備份碼</button><button class="btn" data-act="bkload">貼上後還原</button></div>
+<textarea id="bktxt" rows="4" placeholder="在這裡貼上備份碼，或按「複製備份碼」後從這裡複製"></textarea><p class="note" id="bkmsg"></p></details>`}
+function drawT(){let rs=ROWS.filter(r=>(T.type==='全部'||r.type===T.type)&&(T.scope==='全'||r.sc.includes(T.scope)));
+const lvC=[0,0,0,0];let A=0,W=0;rs.forEach(r=>{lvC[lvl(r.id)]++;const x=st[r.id];if(x){A+=x.a;W+=x.w}});
+const tot=rs.length||1;
+if(T.lv!=='全部')rs=rs.filter(r=>LV[lvl(r.id)]===T.lv);
+if(T.q){const q=T.q.toLowerCase();rs=rs.filter(r=>(r.ko+r.zh).toLowerCase().includes(q))}
+const rate=r=>{const x=st[r.id];return x&&x.a?x.w/x.a:-1};
+if(T.sort==='錯誤率')rs=rs.slice().sort((a,b)=>rate(b)-rate(a)||(st[b.id]?.w||0)-(st[a.id]?.w||0));
+if(T.sort==='錯誤次數')rs=rs.slice().sort((a,b)=>(st[b.id]?.w||0)-(st[a.id]?.w||0));
+if(T.sort==='熟練度')rs=rs.slice().sort((a,b)=>{const la=lvl(a.id)||9,lb=lvl(b.id)||9;return la-lb});
+$('#tbody').innerHTML=`<div class="sum"><div class="sbar">${lvC.map((n,i)=>n?`<i class="l${i}" style="width:${n/tot*100}%"></i>`:'').join('')}</div><div class="slg">${LV.map((t,i)=>`<span><em class="dot l${i}"></em>${t} ${lvC[i]}</span>`).join('')}</div><p class="note">總共作答 ${A} 次，錯 ${W} 次${A?`，錯誤率 ${Math.round(W/A*100)}%`:''}。連續答對 3 次算「熟練」，答錯就回到「不熟」。</p></div>
+<p class="note">顯示 ${rs.length} 項${rs.length>300?'（前 300 項，可用篩選或搜尋縮小）':''}</p><ul class="list tl">${rs.slice(0,300).map(r=>{const x=st[r.id]||{a:0,w:0},l=lvl(r.id);return`<li><div class="tx"><b class="ko">${esc(r.ko)}</b><div class="note" style="margin:0">${esc(r.zh)}　<span class="tg">${esc(r.type)}${r.g!==r.type?' · '+esc(r.g):''}</span></div></div><div class="ts"><span class="lv l${l}">${LV[l]}</span><span class="nm">${x.a?`錯 ${x.w} / ${x.a}　${Math.round(x.w/x.a*100)}%`:'—'}</span>${r.say?`<button class="say" data-say="${esc(r.say)}">發音</button>`:''}</div></li>`}).join('')}</ul>`}
+function backup(){return JSON.stringify({v:1,app:'kr-final',st,store})}
+function restore(txt){let d;try{d=JSON.parse(txt.trim())}catch(e){return'這段備份碼讀不懂，請確認有完整複製。'}if(!d||!d.st)return'這不是這個頁面的備份碼。';
+let n=0;for(const[id,r]of Object.entries(d.st)){const c=st[id];if(!c||r.a>c.a){st[id]=r;n++}}for(const[id,r]of Object.entries(d.store||{})){const c=store[id];if(!c||r.n>c.n)store[id]=r}
+try{localStorage.setItem(K+'-st',JSON.stringify(st))}catch(e){}save();return`還原完成，更新了 ${n} 項紀錄。`}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.tf;if(k){T[k]=e.target.value;drawT()}});
+document.addEventListener('input',e=>{if(e.target.id==='tq'){T.q=e.target.value.trim();drawT()}});
+function render(){bar();saveUI();const f={card:rCard,choice:rChoice,spell:rSpell,listen:rListen,gram:()=>rMC('gram',GQ,'選出正確的答案'),pron:()=>rMC('pron',PQ,'這個字實際怎麼唸？'),wrong:rWrong,table:rTable}[S.tab];$('#stage').innerHTML=f();if(S.tab==='table')drawT()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.say!=null){say(d.say);if(!d.act)return}
+if(d.tab){S.tab=d.tab;clearArm=false;return render()}
+if(d.range){S.range=d.range;return render()}
+if(d.per){S.per=d.per;return render()}
+if(d.scope){S.scope=d.scope;S.range='全部';return render()}
+if(d.only){S.only=!S.only;return render()}
+if(d.front){front=d.front;flip=false;return render()}
+if(d.dir){dir=d.dir;if(M.choice)M.choice.ans=null;return render()}
+if(d.smode){smode=d.smode;if(M.spell)M.spell.cur=null;return render()}
+if(d.again){delete M[d.again];return render()}
+if(d.pick!=null){const m=M.choice;if(m.ans!=null)return;m.ans=+d.pick;m.n++;const it=m.cur;rec(it.id,m.opts[m.ans]===it);if(m.opts[m.ans]===it)m.score++;else miss(it.id,it.ko,it.zh,it.ko);say(it.ko);return render()}
+if(d.k){const m=M.spell;if(d.k==='⌫')m.buf.pop();else m.buf.push(d.k);return render()}
+if(d.lis){const m=M.listen;if(m.ans)return;m.ans=d.lis;m.n++;{const li=ITEMS.find(i=>i.ko===m.t);rec(li?li.id:'l:'+m.t,d.lis===m.t)}if(d.lis===m.t)m.score++;else miss('l:'+m.t,m.t,'聽辨：聽成 '+d.lis,m.t);return render()}
+if(d.mc!=null){const k=S.tab,m=M[k];if(m.ans!=null)return;m.ans=+d.mc;m.n++;const it=m.cur;rec(it.id,m.o[m.ans]===it.a);if(m.o[m.ans]===it.a)m.score++;else miss(it.id,it.q,'答案：'+it.a,k==='pron'?it.q:'');return render()}
+const a=d.act;if(!a)return;
+if(a==='flip'){flip=!flip;if(flip&&front==='zh')say(M.card.deck[M.card.i].ko);return render()}
+if(a==='know'||a==='nope'){const m=M.card,it=m.deck[m.i];rec(it.id,a==='know');m.n++;if(a==='know')m.score++;if(a==='nope')miss(it.id,it.ko,it.zh,it.ko);m.i++;flip=false;return render()}
+if(a==='next'){M.choice.i++;M.choice.ans=null;return render()}
+if(a==='check'||a==='giveup'){const m=M.spell,it=m.cur,t=norm(compose(m.buf)),g=norm(it.ko);m.res=a==='giveup'?'no':t===g?'ok':t.replace(/ /g,'')===g.replace(/ /g,'')?'sp':'no';m.n++;rec(it.id,m.res!=='no');if(m.res!=='no')m.score++;else miss(it.id,it.ko,it.zh,it.ko);say(it.ko);return render()}
+if(a==='retry'){const m=M.spell;m.buf=[];m.res=null;m.n--;return render()}
+if(a==='clear'){M.spell.buf=[];return render()}
+if(a==='snext'){M.spell.i++;return render()}
+if(a==='lnext'){const m=M.listen;m.set=null;if(m.n>=(S.per==='全部'?50:+S.per))m.fin=true;return render()}
+if(a==='mnext'){M[S.tab].i++;return render()}
+if(a==='bkcopy'){const t=backup(),ta=$('#bktxt');ta.value=t;ta.select();try{navigator.clipboard.writeText(t).then(()=>$('#bkmsg').textContent='已複製。貼到備忘錄或傳給自己存起來。',()=>$('#bkmsg').textContent='已放進下面的框裡並選取，請手動複製。')}catch(x){$('#bkmsg').textContent='已放進下面的框裡並選取，請手動複製。'}return}
+if(a==='bkload'){$('#bkmsg').textContent=restore($('#bktxt').value);drawT();return}
+if(a==='clearw'){if(!clearArm){clearArm=true;return render()}store={};save();clearArm=false;return render()}
+});
+render();
+}
+</script>
+</body>
+</html>
