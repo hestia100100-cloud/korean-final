@@ -1322,11 +1322,11 @@ const LV=['未練習','不熟','學習中','熟練'];
 const lvl=id=>{const r=st[id];if(!r||!r.a)return 0;return r.s>=3?3:r.s>=1?2:1};
 const miss=(id,label,sub,ko)=>{const r=store[id]||{n:0};r.n++;r.label=label;r.sub=sub;r.ko=ko||'';store[id]=r;save()};
 
-const ITEMS=[];const seen=new Set();
+const L6=new Set('컵 부엌 꽃 빗 옷 밥솥 집 낚시 돋보기 책 밥 잎 학교 숲 밭 히읗 있다 낮 지갑 앞 가족 빛 짐 안 방 남 빈 숨'.split(' '));const ITEMS=[];const seen=new Set();
 const kind=g=>/句子|常用句|題目|例句/.test(g)?'句':g==='姓氏'?'姓':'w';
 for(const[txt,sc]of[[VOC,'末'],[MID,'中']]){let g='';for(const l of txt.split('\n')){if(!l.includes('|')){g=l.trim();continue}const p=l.split('|');
 if(g==='姓氏'){ITEMS.push({id:'s:'+p[0]+'韓',ko:p[1],zh:p[0]+'　韓式漢字音',g,s:sc,k:'姓'},{id:'s:'+p[0]+'中',ko:p[2],zh:p[0]+'　中文發音',g,s:sc,k:'姓'});continue}
-const key=sc+g+p[0];if(seen.has(key))continue;seen.add(key);ITEMS.push({id:'v:'+p[0],ko:p[0],zh:p[1],g,s:sc,k:kind(g)})}}
+if(sc==='末'&&['11/10','終聲','11/24'].includes(g)&&L6.has(p[0]))continue;const key=sc+g+p[0];if(seen.has(key))continue;seen.add(key);ITEMS.push({id:'v:'+p[0],ko:p[0],zh:p[1],g,s:sc,k:kind(g)})}}
 const SCOPES=[['末','期末新範圍'],['中','期中範圍'],['全','全部']];
 const RANK={'11/3':1,'常用句':2,'11/10':2,'11/17':3,'子音名稱':3,'終聲':3.5,'11/24':4,'第2課':4,'句子':5,'12/1':5,'題目指示':6,'12/8':6,'12/15':8,'12/15句子':8,'第3課':8,'第6課 받침2':4,'W4 과일':.5,'W5 나라':.6,'W6 직업':.7,'W10 한국 음식':2,'W11 K-pop':3,'W12 관광지':4,'W13 고유어 숫자':5,'W14 한자어 숫자':6,'助教例句':5.5};
 const rk=i=>i.s==='中'?0:(RANK[i.g]??4);
